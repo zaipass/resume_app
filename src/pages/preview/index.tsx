@@ -1,0 +1,68 @@
+import { View, Text, Button } from '@tarojs/components'
+import Taro from '@tarojs/taro'
+import { useState, useEffect } from 'react'
+import { getLocalDraft } from '../../utils/storage'
+import { generatePDF } from '../../services/cloud'
+import NavBar from '../../components/NavBar'
+import ResumeRenderer from '../../components/ResumeRenderer'
+import type { Resume } from '../../types/resume'
+
+export default function PreviewPage() {
+  const [resume, setResume] = useState<Resume | null>(null)
+  const [generating, setGenerating] = useState(false)
+
+  useEffect(() => {
+    const draft = getLocalDraft()
+    if (draft) {
+      try {
+        setResume(draft)
+      } catch (e) {}
+    }
+  }, [])
+
+  const handleGeneratePDF = async () => {
+    if (!resume?._id) {
+      Taro.showToast({ title: '请先保存简历再生成 PDF', icon: 'none' })
+      return
+    }
+    setGenerating(true)
+    try {
+      const res = await generatePDF({ resumeId: resume._id! })
+      setGenerating(false)
+      if (res.code === 0 && res.data) {
+        const fileInfo = await Taro.cloud.downloadFile({ fileID: res.data.fileID })
+        Taro.openDocument({ filePath: fileInfo.tempFilePath, fileType: 'pdf' })
+      } else {
+        Taro.showToast({ title: res.message || '生成失败', icon: 'none' })
+      }
+    } catch (e) {
+      setGenerating(false)
+      Taro.showToast({ title: 'PDF 生成失败，请稍后重试', icon: 'none' })
+    }
+  }
+
+  if (!resume) {
+    return (
+      <View className='min-h-screen bg-gray-100'>
+        <NavBar title='简历预览' />
+        <View className='p-10 text-center'>
+          <Text className='text-gray-400'>暂无简历数据，请先编辑简历</Text>
+        </View>
+      </View>
+    )
+  }
+
+  return (
+    <View className='min-h-screen bg-gray-100'>
+      <NavBar title='简历预览' />
+      <View className='py-4'>
+        <ResumeRenderer resume={resume} />
+      </View>
+      <View className='fixed bottom-0 left-0 right-0 bg-white border-t p-3'>
+        <Button className='w-full bg-blue-500 text-white rounded-full py-2' loading={generating} onClick={handleGeneratePDF}>
+          生成 PDF
+        </Button>
+      </View>
+    </View>
+  )
+}

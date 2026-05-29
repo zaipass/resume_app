@@ -1,0 +1,259 @@
+import { View, Text, Input, Button, Image } from '@tarojs/components'
+import Taro, { useRouter } from '@tarojs/taro'
+import { useState, useEffect } from 'react'
+import { saveResume, getResume } from '../../services/cloud'
+import { saveLocalDraft, getLocalDraft, clearLocalDraft } from '../../utils/storage'
+import NavBar from '../../components/NavBar'
+import ModuleSelector from '../../components/ModuleSelector'
+import type { Resume, BasicInfo, ResumeModule } from '../../types/resume'
+import { ModuleType, MODULE_META } from '../../types/resume'
+
+import JobIntentionEditor from '../../components/ModuleEditor/JobIntentionEditor'
+import EducationEditor from '../../components/ModuleEditor/EducationEditor'
+import CampusExperienceEditor from '../../components/ModuleEditor/CampusExperienceEditor'
+import InternshipEditor from '../../components/ModuleEditor/InternshipEditor'
+import WorkExperienceEditor from '../../components/ModuleEditor/WorkExperienceEditor'
+import ProjectExperienceEditor from '../../components/ModuleEditor/ProjectExperienceEditor'
+import SkillsEditor from '../../components/ModuleEditor/SkillsEditor'
+import AwardsEditor from '../../components/ModuleEditor/AwardsEditor'
+import HobbiesEditor from '../../components/ModuleEditor/HobbiesEditor'
+import SelfEvaluationEditor from '../../components/ModuleEditor/SelfEvaluationEditor'
+
+const emptyBasicInfo: BasicInfo = {
+  name: '', gender: '男', age: 0, phone: '', email: '', location: '', photoUrl: ''
+}
+
+const EDITOR_MAP: Record<string, React.ComponentType<any>> = {
+  [ModuleType.JobIntention]: JobIntentionEditor,
+  [ModuleType.Education]: EducationEditor,
+  [ModuleType.CampusExperience]: CampusExperienceEditor,
+  [ModuleType.Internship]: InternshipEditor,
+  [ModuleType.WorkExperience]: WorkExperienceEditor,
+  [ModuleType.ProjectExperience]: ProjectExperienceEditor,
+  [ModuleType.Skills]: SkillsEditor,
+  [ModuleType.Awards]: AwardsEditor,
+  [ModuleType.Hobbies]: HobbiesEditor,
+  [ModuleType.SelfEvaluation]: SelfEvaluationEditor,
+}
+
+export default function EditorPage() {
+  const router = useRouter()
+  const { templateId, id } = router.params
+
+  const [resume, setResume] = useState<Resume>({
+    title: '我的简历',
+    templateId: templateId || 'default',
+    basicInfo: { ...emptyBasicInfo },
+    modules: [],
+    status: 'draft',
+  })
+  const [showModuleSelector, setShowModuleSelector] = useState(false)
+
+  // Load existing resume or draft
+  useEffect(() => {
+    if (id) {
+      getResume(id).then(res => {
+        if (res.code === 0 && res.data) setResume(res.data as Resume)
+      })
+    } else {
+      const draft = getLocalDraft()
+      if (draft) {
+        try {
+          setResume(draft)
+        } catch (e) {}
+      }
+    }
+  }, [])
+
+  // Auto-save draft
+  useEffect(() => {
+    const timer = setTimeout(() => saveLocalDraft(resume), 2000)
+    return () => clearTimeout(timer)
+  }, [resume])
+
+  const updateBasicInfo = (field: keyof BasicInfo, value: any) => {
+    setResume(prev => ({ ...prev, basicInfo: { ...prev.basicInfo, [field]: value } }))
+  }
+
+  const addModule = (type: ModuleType) => {
+    const meta = MODULE_META[type]
+    const newModule: ResumeModule = {
+      type,
+      title: meta.label,
+      order: resume.modules.length,
+      fields: type === ModuleType.SelfEvaluation || type === ModuleType.JobIntention ? {} : []
+    }
+    setResume(prev => ({ ...prev, modules: [...prev.modules, newModule] }))
+    setShowModuleSelector(false)
+  }
+
+  const removeModule = (idx: number) => {
+    setResume(prev => ({
+      ...prev,
+      modules: prev.modules.filter((_, i) => i !== idx).map((m, i) => ({ ...m, order: i }))
+    }))
+  }
+
+  const updateModuleFields = (idx: number, fields: Record<string, any>) => {
+    setResume(prev => {
+      const modules = [...prev.modules]
+      modules[idx] = { ...modules[idx], fields }
+      return { ...prev, modules }
+    })
+  }
+
+  const moveModule = (idx: number, direction: 'up' | 'down') => {
+    if (direction === 'up' && idx === 0) return
+    if (direction === 'down' && idx === resume.modules.length - 1) return
+    const target = direction === 'up' ? idx - 1 : idx + 1
+    setResume(prev => {
+      const modules = [...prev.modules];
+      [modules[idx], modules[target]] = [modules[target], modules[idx]]
+      return { ...prev, modules: modules.map((m, i) => ({ ...m, order: i })) }
+    })
+  }
+
+  const handleSave = async () => {
+    Taro.showLoading({ title: '保存中...' })
+    try {
+      const res = await saveResume(resume)
+      Taro.hideLoading()
+      if (res.code === 0) {
+        clearLocalDraft()
+        Taro.showToast({ title: '保存成功', icon: 'success' })
+      } else {
+        Taro.showToast({ title: res.message || '保存失败', icon: 'none' })
+      }
+    } catch (e) {
+      Taro.hideLoading()
+      Taro.showToast({ title: '保存失败，请稍后重试', icon: 'none' })
+    }
+  }
+
+  const handlePreview = () => {
+    saveLocalDraft(resume)
+    Taro.navigateTo({ url: '/pages/preview/index' })
+  }
+
+  const handlePickPhoto = () => {
+    Taro.navigateTo({ url: '/pages/photo/index' })
+  }
+
+  const sortedModules = [...resume.modules].sort((a, b) => a.order - b.order)
+
+  return (
+    <View className='min-h-screen bg-gray-100 pb-24'>
+      <NavBar title='编辑简历' rightText='预览' onRightClick={handlePreview} />
+
+      <View className='p-3'>
+        {/* Title */}
+        <View className='bg-white rounded-lg p-4 mb-3'>
+          <Input className='text-lg font-bold text-center' value={resume.title} placeholder='简历标题'
+            onInput={e => setResume(prev => ({ ...prev, title: e.detail.value }))} />
+        </View>
+
+        {/* Basic Info */}
+        <View className='bg-white rounded-lg mb-3 overflow-hidden'>
+          <Text className='block px-4 py-3 font-medium bg-gray-50'>基本信息</Text>
+
+          <View className='flex justify-center py-4' onClick={handlePickPhoto}>
+            {resume.basicInfo.photoUrl ? (
+              <Image src={resume.basicInfo.photoUrl} className='w-20 h-24 rounded' mode='aspectFill' />
+            ) : (
+              <View className='w-20 h-24 border-2 border-dashed border-gray-300 rounded flex items-center justify-center'>
+                <Text className='text-gray-400 text-xs'>添加证件照</Text>
+              </View>
+            )}
+          </View>
+
+          <View className='border-b'>
+            <Input className='px-4 py-3 text-sm' placeholder='姓名 *' value={resume.basicInfo.name}
+              onInput={e => updateBasicInfo('name', e.detail.value)} />
+          </View>
+          <View className='flex border-b'>
+            <View className='flex-1 px-4 py-3'>
+              <Text className='text-sm text-gray-500'>性别 *</Text>
+            </View>
+            <View className='flex items-center pr-4 gap-4'>
+              <View className='flex items-center' onClick={() => updateBasicInfo('gender', '男')}>
+                <View className={`w-4 h-4 rounded-full border-2 mr-1 ${resume.basicInfo.gender === '男' ? 'border-blue-500 bg-blue-500' : 'border-gray-300'}`} />
+                <Text className='text-sm'>男</Text>
+              </View>
+              <View className='flex items-center' onClick={() => updateBasicInfo('gender', '女')}>
+                <View className={`w-4 h-4 rounded-full border-2 mr-1 ${resume.basicInfo.gender === '女' ? 'border-blue-500 bg-blue-500' : 'border-gray-300'}`} />
+                <Text className='text-sm'>女</Text>
+              </View>
+            </View>
+          </View>
+          <View className='border-b'>
+            <Input className='px-4 py-3 text-sm' placeholder='年龄 *' type='number' value={String(resume.basicInfo.age || '')}
+              onInput={e => updateBasicInfo('age', parseInt(e.detail.value) || 0)} />
+          </View>
+          <View className='border-b'>
+            <Input className='px-4 py-3 text-sm' placeholder='联系方式 *' type='phone' value={resume.basicInfo.phone}
+              onInput={e => updateBasicInfo('phone', e.detail.value)} />
+          </View>
+          <View className='border-b'>
+            <Input className='px-4 py-3 text-sm' placeholder='邮箱 *' value={resume.basicInfo.email}
+              onInput={e => updateBasicInfo('email', e.detail.value)} />
+          </View>
+          <View>
+            <Input className='px-4 py-3 text-sm' placeholder='现居城市（选填）' value={resume.basicInfo.location || ''}
+              onInput={e => updateBasicInfo('location', e.detail.value)} />
+          </View>
+        </View>
+
+        {/* Module list */}
+        <View className='mb-3'>
+          <View className='flex items-center justify-between px-1 mb-2'>
+            <Text className='font-medium'>模块管理</Text>
+          </View>
+          {sortedModules.map((mod, idx) => {
+            const EditorComponent = EDITOR_MAP[mod.type]
+            return (
+              <View key={`${mod.type}-${idx}`} className='bg-white rounded-lg mb-3 overflow-hidden'>
+                <View className='flex items-center justify-between px-4 py-2 bg-gray-50'>
+                  <Text className='text-sm font-medium'>{mod.title}</Text>
+                  <View className='flex gap-2'>
+                    <Text className='text-xs text-gray-400 px-1' onClick={() => moveModule(idx, 'up')}>↑</Text>
+                    <Text className='text-xs text-gray-400 px-1' onClick={() => moveModule(idx, 'down')}>↓</Text>
+                    <Text className='text-xs text-red-400 px-1' onClick={() => removeModule(idx)}>×</Text>
+                  </View>
+                </View>
+                {EditorComponent && (
+                  <EditorComponent
+                    value={mod.fields}
+                    onChange={(fields: any) => updateModuleFields(idx, fields)}
+                  />
+                )}
+              </View>
+            )
+          })}
+        </View>
+
+        {/* Add module button */}
+        <View className='py-3 border-2 border-dashed border-blue-300 rounded-lg text-center'
+          onClick={() => setShowModuleSelector(true)}>
+          <Text className='text-blue-500'>+ 添加模块</Text>
+        </View>
+      </View>
+
+      {/* Bottom bar */}
+      <View className='fixed bottom-0 left-0 right-0 bg-white border-t p-3 flex gap-3'>
+        <Button className='flex-1 bg-white border border-blue-500 text-blue-500 rounded-full py-2' onClick={handleSave}>
+          保存草稿
+        </Button>
+        <Button className='flex-1 bg-blue-500 text-white rounded-full py-2' onClick={handlePreview}>
+          预览简历
+        </Button>
+      </View>
+
+      <ModuleSelector
+        visible={showModuleSelector}
+        existingTypes={resume.modules.map(m => m.type)}
+        onSelect={addModule}
+        onClose={() => setShowModuleSelector(false)}
+      />
+    </View>
+  )
+}

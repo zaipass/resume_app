@@ -1,0 +1,10 @@
+{
+  "miniprogramRoot": "dist/",
+  "cloudfunctionRoot": "cloud/",
+  "setting": {
+    "urlCheck": true,
+    "es6": true
+  },
+  "appid": "your-appid",
+  "projectname": "resume_app"
+}
