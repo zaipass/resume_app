@@ -43,7 +43,7 @@ export default function PreviewPage() {
 
   if (!resume) {
     return (
-      <View className='min-h-screen bg-gray-100'>
+      <View className='min-h-screen'>
         <NavBar title='简历预览' />
         <View className='p-10 text-center'>
           <Text className='text-gray-400'>暂无简历数据，请先编辑简历</Text>
@@ -53,15 +53,17 @@ export default function PreviewPage() {
   }
 
   return (
-    <View className='min-h-screen bg-gray-100'>
+    <View className='min-h-screen'>
       <NavBar title='简历预览' />
-      <View className='py-4'>
+      <View className='py-3'>
         <ResumeRenderer resume={resume} />
       </View>
-      <View className='fixed bottom-0 left-0 right-0 bg-white border-t p-3'>
-        <Button className='w-full bg-blue-500 text-white rounded-full py-2' loading={generating} onClick={handleGeneratePDF}>
-          生成 PDF
-        </Button>
+      <View className='fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-3'>
+        <View className='w-full text-white text-center rounded-full py-3 font-medium'
+          style='background: linear-gradient(135deg, #FF6B6B, #FF8E53); box-shadow: 0 4px 12px rgba(255,107,107,0.3)'
+          onClick={handleGeneratePDF}>
+          <Text>{generating ? '生成中...' : '生成 PDF'}</Text>
+        </View>
       </View>
     </View>
   )
