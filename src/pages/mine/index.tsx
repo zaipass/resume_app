@@ -45,7 +45,7 @@ export default function MinePage() {
   }
 
   return (
-    <View className='min-h-screen bg-gray-100'>
+    <View className='min-h-screen'>
       <NavBar title='我的简历' showBack={false} rightText='新建' onRightClick={handleCreate} />
 
       {resumes.length === 0 ? (
@@ -53,11 +53,11 @@ export default function MinePage() {
       ) : (
         <View className='p-3'>
           {resumes.map((r) => (
-            <View key={r._id} className='bg-white rounded-lg p-4 mb-3'>
+            <View key={r._id} className='bg-white rounded-xl p-4 mb-3 shadow-card'>
               <View className='flex items-center justify-between mb-2'>
-                <Text className='font-medium'>{r.title}</Text>
-                <Text className={`text-xs px-2 py-0.5 rounded ${
-                  r.status === 'draft' ? 'bg-yellow-100 text-yellow-600' : 'bg-green-100 text-green-600'
+                <Text className='font-medium text-gray-800'>{r.title}</Text>
+                <Text className={`text-xs px-2.5 py-1 rounded-full ${
+                  r.status === 'draft' ? 'bg-warm-50 text-warm-500' : 'bg-green-50 text-green-600'
                 }`}>
                   {r.status === 'draft' ? '草稿' : '已生成'}
                 </Text>
@@ -65,13 +65,13 @@ export default function MinePage() {
               <Text className='text-xs text-gray-400 block mb-3'>
                 更新于 {r.updatedAt ? new Date(r.updatedAt).toLocaleString() : ''}
               </Text>
-              <View className='flex gap-3'>
-                <Text className='text-blue-500 text-sm' onClick={() => handleEdit(r._id!)}>编辑</Text>
-                {r.pdfFileId && (
-                  <Text className='text-blue-500 text-sm'
+              <View className='flex gap-4'>
+                <Text className='text-coral-400 text-sm font-medium' onClick={() => handleEdit(r._id!)}>编辑</Text>
+                {r.pdfFileID && (
+                  <Text className='text-coral-400 text-sm font-medium'
                     onClick={async () => {
                       try {
-                        const res = await Taro.cloud.downloadFile({ fileID: r.pdfFileId! })
+                        const res = await Taro.cloud.downloadFile({ fileID: r.pdfFileID! })
                         Taro.openDocument({ filePath: res.tempFilePath, fileType: 'pdf' })
                       } catch (e) {
                         Taro.showToast({ title: '打开失败', icon: 'none' })
@@ -80,7 +80,7 @@ export default function MinePage() {
                     查看 PDF
                   </Text>
                 )}
-                <Text className='text-red-400 text-sm' onClick={() => handleDelete(r._id!)}>删除</Text>
+                <Text className='text-red-400 text-sm font-medium' onClick={() => handleDelete(r._id!)}>删除</Text>
               </View>
             </View>
           ))}

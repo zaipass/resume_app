@@ -30,23 +30,23 @@ export default function TemplatesPage() {
   }
 
   return (
-    <View className='min-h-screen bg-gray-100'>
+    <View className='min-h-screen'>
       <NavBar title='选择模板' />
       <View className='p-3'>
-        <Text className='text-base font-medium block mb-3'>热门模板</Text>
-        <View className='flex flex-wrap justify-between'>
+        <Text className='text-base font-semibold block mb-3 text-gray-800'>热门模板</Text>
+        <View className='flex flex-wrap justify-between gap-y-3'>
           {templates.map((tpl) => (
             <View
               key={tpl._id}
-              className='w-[48%] mb-3 bg-white rounded-lg overflow-hidden'
+              className='w-[48%] bg-white rounded-xl overflow-hidden shadow-card'
               onClick={() => handleSelect(tpl)}
             >
               <Image src={tpl.thumbnail} className='w-full h-48' mode='aspectFill' />
-              <View className='p-2 flex items-center justify-between'>
-                <Text className='text-sm'>{tpl.name}</Text>
+              <View className='p-3 flex items-center justify-between'>
+                <Text className='text-sm text-gray-800'>{tpl.name}</Text>
                 <View
                   className={`w-5 h-5 rounded-full border-2 ${
-                    selectedId === tpl._id ? 'bg-blue-500 border-blue-500' : 'border-gray-300'
+                    selectedId === tpl._id ? 'bg-coral-400 border-coral-400' : 'border-gray-200'
                   }`}
                 />
               </View>
