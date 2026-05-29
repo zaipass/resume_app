@@ -11,9 +11,11 @@ export default function EmptyState({ icon, text, actionText, onAction }: EmptySt
   return (
     <View className='flex flex-col items-center justify-center py-20'>
       {icon && <Image src={icon} className='w-24 h-24 mb-4' />}
-      <Text className='text-gray-400 mb-4'>{text}</Text>
+      <Text className='text-gray-400 mb-6'>{text}</Text>
       {actionText && (
-        <View className='px-6 py-2 bg-blue-500 text-white rounded-full' onClick={onAction}>
+        <View className='px-6 py-2.5 text-white rounded-full'
+          style='background: linear-gradient(135deg, #FF6B6B, #FF8E53); box-shadow: 0 4px 12px rgba(255,107,107,0.3)'
+          onClick={onAction}>
           <Text>{actionText}</Text>
         </View>
       )}
