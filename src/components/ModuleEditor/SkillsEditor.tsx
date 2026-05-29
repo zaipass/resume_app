@@ -24,15 +24,17 @@ export default function SkillsEditor({ value, onChange }: Props) {
   return (
     <View className='p-4'>
       {items.map((item, idx) => (
-        <View key={idx} className='mb-3 p-3 bg-gray-50 rounded'>
+        <View key={idx} className='mb-3 p-3 bg-gray-50 rounded-lg'>
           <View className='flex justify-between mb-2'>
             <Text className='text-sm font-medium'>技能 {idx + 1}</Text>
-            <Text className='text-xs text-red-400' onClick={() => remove(idx)}>删除</Text>
+            <Text className='text-xs text-red-400 font-medium' onClick={() => remove(idx)}>删除</Text>
           </View>
-          <Input className='border-b py-2 text-sm mb-2' placeholder='技能名称' value={item.name} onInput={e => update(idx, 'name', e.detail.value)} />
+          <Input className='border-b border-gray-100 py-2.5 text-sm mb-2' placeholder='技能名称' value={item.name} onInput={e => update(idx, 'name', e.detail.value)} />
           <View className='flex gap-2 mt-2'>
             {LEVELS.map(level => (
-              <View key={level} className={`px-3 py-1 rounded text-xs ${item.level === level ? 'bg-blue-500 text-white' : 'bg-white text-gray-500 border'}`}
+              <View key={level}
+                className={`px-3 py-1 rounded-full text-xs ${item.level === level ? 'text-white' : 'text-gray-500 bg-gray-100'}`}
+                style={item.level === level ? { backgroundColor: level === '入门' ? '#9ca3af' : level === '熟练' ? '#3b82f6' : '#f59e0b' } : undefined}
                 onClick={() => update(idx, 'level', level)}>
                 <Text>{level}</Text>
               </View>
@@ -40,8 +42,8 @@ export default function SkillsEditor({ value, onChange }: Props) {
           </View>
         </View>
       ))}
-      <View className='py-3 border border-dashed rounded text-center' onClick={add}>
-        <Text className='text-blue-500 text-sm'>+ 添加技能</Text>
+      <View className='py-3 border border-dashed border-coral-200 rounded-lg text-center' onClick={add}>
+        <Text className='text-coral-400 text-sm'>+ 添加技能</Text>
       </View>
     </View>
   )

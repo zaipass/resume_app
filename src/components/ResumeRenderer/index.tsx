@@ -26,7 +26,7 @@ export default function ResumeRenderer({ resume }: Props) {
   const sorted = [...modules].sort((a, b) => a.order - b.order)
 
   return (
-    <View className='bg-white shadow-lg rounded-lg p-6 mx-3 mb-20'>
+    <View className='bg-white shadow-card-lg rounded-xl p-6 mx-3 mb-20'>
       {/* Header */}
       <View className='text-center mb-4'>
         {basicInfo.photoUrl && (
@@ -43,7 +43,7 @@ export default function ResumeRenderer({ resume }: Props) {
       {/* Module content */}
       {sorted.map((mod) => (
         <View key={`${mod.type}-${mod.order}`} className='mb-4'>
-          <Text className='text-base font-bold border-b-2 border-blue-500 pb-1 mb-2 block'>
+          <Text className='text-base font-bold border-b-2 border-coral-400 pb-1 mb-2 block'>
             {mod.title}
           </Text>
 
@@ -53,10 +53,10 @@ export default function ResumeRenderer({ resume }: Props) {
               {Object.entries(mod.fields).map(([key, val]) => {
                 if (!val) return null
                 if (typeof val === 'string' && val.length > 100) {
-                  return <Text key={key} className='text-sm text-gray-700 leading-relaxed block mt-2'>{val}</Text>
+                  return <Text key={key} className='text-sm text-gray-600 leading-relaxed block mt-2'>{val}</Text>
                 }
                 return (
-                  <Text key={key} className='text-sm text-gray-700 block mt-1'>
+                  <Text key={key} className='text-sm text-gray-600 block mt-1'>
                     {renderFieldValue(val)}
                   </Text>
                 )
@@ -68,12 +68,12 @@ export default function ResumeRenderer({ resume }: Props) {
           {Array.isArray(mod.fields) && (mod.fields as any[]).map((item, i) => (
             <View key={i} className='mb-2'>
               {typeof item === 'object' && item !== null && (
-                <Text className='text-sm text-gray-700 block'>
+                <Text className='text-sm text-gray-600 block'>
                   {Object.values(item).filter(v => v).join(' | ')}
                 </Text>
               )}
               {typeof item === 'string' && (
-                <Text className='text-sm text-gray-700 block'>{item}</Text>
+                <Text className='text-sm text-gray-600 block'>{item}</Text>
               )}
             </View>
           ))}

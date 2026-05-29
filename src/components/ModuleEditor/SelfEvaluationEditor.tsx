@@ -17,7 +17,7 @@ export default function SelfEvaluationEditor({ value, onChange }: Props) {
         <AIOptimizeButton text={content} moduleType='selfEvaluation' fieldName='content' onOptimized={setContent} />
       </View>
       <Textarea
-        className='w-full h-32 p-3 bg-gray-50 rounded text-sm'
+        className='w-full h-32 p-3 bg-gray-50 rounded-lg text-sm'
         value={content}
         placeholder='请描述你的个人优势、职业素养等...'
         onInput={(e) => setContent(e.detail.value)}
