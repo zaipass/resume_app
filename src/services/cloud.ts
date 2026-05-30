@@ -29,28 +29,20 @@ export const processPhoto = (params: ProcessPhotoParams) => callFunction<{ fileI
 
 // 模板
 export const listTemplates = async (): Promise<CloudCallResult<ResumeTemplate[]>> => {
-  try {
-    const res = await callFunction<ResumeTemplate[]>('resumeCRUD', { action: 'listTemplates' })
-    if (res.code === 0 && res.data && res.data.length > 0) {
-      return res
-    }
-  } catch (e) {
-    // Cloud not available, fall through to local
+  const res = await callFunction<ResumeTemplate[]>('resumeCRUD', { action: 'listTemplates' })
+  if (res.code === 0 && res.data && res.data.length > 0) {
+    return res
   }
-  return { code: 0, data: LOCAL_TEMPLATES, message: 'ok (local)' }
+  return { code: 0, data: LOCAL_TEMPLATES, message: '本地数据' }
 }
 
 export const getTemplateById = async (id: string): Promise<CloudCallResult<ResumeTemplate>> => {
   if (!id) return { code: -1, message: '缺少模板 ID' }
-  try {
-    const res = await callFunction<ResumeTemplate>('resumeCRUD', { action: 'getTemplate', id })
-    if (res.code === 0 && res.data) {
-      return res
-    }
-  } catch (e) {
-    // Cloud not available, fall through to local
+  const res = await callFunction<ResumeTemplate>('resumeCRUD', { action: 'getTemplate', id })
+  if (res.code === 0 && res.data) {
+    return res
   }
   const local = getLocalTemplateById(id)
-  if (local) return { code: 0, data: local, message: 'ok (local)' }
+  if (local) return { code: 0, data: local, message: '本地数据' }
   return { code: -1, message: '模板不存在' }
 }
