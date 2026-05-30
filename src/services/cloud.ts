@@ -28,10 +28,31 @@ export const generatePDF = (params: GeneratePDFParams) => callFunction<{ fileID:
 export const processPhoto = (params: ProcessPhotoParams) => callFunction<{ fileID: string }>('processPhoto', params)
 
 // 模板
+const hydrateTemplate = (template: ResumeTemplate): ResumeTemplate => {
+  const local = getLocalTemplateById(template._id)
+  if (!local) return template
+
+  return {
+    ...template,
+    ...local,
+    config: {
+      ...template.config,
+      ...local.config,
+    },
+  }
+}
+
 export const listTemplates = async (): Promise<CloudCallResult<ResumeTemplate[]>> => {
   const res = await callFunction<ResumeTemplate[]>('resumeCRUD', { action: 'listTemplates' })
   if (res.code === 0 && res.data && res.data.length > 0) {
-    return res
+    const templateMap = new Map<string, ResumeTemplate>()
+    res.data.forEach(template => templateMap.set(template._id, hydrateTemplate(template)))
+    LOCAL_TEMPLATES.forEach(template => templateMap.set(template._id, template))
+
+    return {
+      ...res,
+      data: Array.from(templateMap.values()).sort((a, b) => a.sortOrder - b.sortOrder),
+    }
   }
   return { code: 0, data: LOCAL_TEMPLATES, message: '本地数据' }
 }
@@ -40,7 +61,7 @@ export const getTemplateById = async (id: string): Promise<CloudCallResult<Resum
   if (!id) return { code: -1, message: '缺少模板 ID' }
   const res = await callFunction<ResumeTemplate>('resumeCRUD', { action: 'getTemplate', id })
   if (res.code === 0 && res.data) {
-    return res
+    return { ...res, data: hydrateTemplate(res.data) }
   }
   const local = getLocalTemplateById(id)
   if (local) return { code: 0, data: local, message: '本地数据' }

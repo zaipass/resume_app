@@ -1,12 +1,14 @@
-import { View, Text, Input, Button, Image } from '@tarojs/components'
+import { View, Text, Input, Image } from '@tarojs/components'
 import Taro, { useRouter } from '@tarojs/taro'
 import { useState, useEffect } from 'react'
-import { saveResume, getResume } from '../../services/cloud'
+import { saveResume, getResume, getTemplateById } from '../../services/cloud'
 import { saveLocalDraft, getLocalDraft, clearLocalDraft } from '../../utils/storage'
+import { normalizeResume } from '../../utils/resume'
 import NavBar from '../../components/NavBar'
 import ModuleSelector from '../../components/ModuleSelector'
 import type { Resume, BasicInfo, ResumeModule } from '../../types/resume'
 import { ModuleType, MODULE_META } from '../../types/resume'
+import type { TemplateConfig } from '../../types/template'
 
 import JobIntentionEditor from '../../components/ModuleEditor/JobIntentionEditor'
 import EducationEditor from '../../components/ModuleEditor/EducationEditor'
@@ -18,11 +20,18 @@ import SkillsEditor from '../../components/ModuleEditor/SkillsEditor'
 import AwardsEditor from '../../components/ModuleEditor/AwardsEditor'
 import HobbiesEditor from '../../components/ModuleEditor/HobbiesEditor'
 import SelfEvaluationEditor from '../../components/ModuleEditor/SelfEvaluationEditor'
+import CustomModuleEditor from '../../components/ModuleEditor/CustomModuleEditor'
 import ResumeRenderer from '../../components/ResumeRenderer'
 
 const emptyBasicInfo: BasicInfo = {
   name: '', gender: '男', age: 0, phone: '', email: '', location: '', photoUrl: ''
 }
+
+const MAX_PHOTO_SIZE = 5 * 1024 * 1024
+const TARGET_PHOTO_SIZE = 30 * 1024
+const PHOTO_EXTENSIONS = new Set(['png', 'jpg', 'jpeg', 'jepg'])
+const PHOTO_QUALITY_STEPS = [85, 70, 55, 40, 28, 18, 10]
+const PHOTO_WIDTH_STEPS = [480, 360, 295, 240, 180, 140]
 
 const EDITOR_MAP: Record<string, React.ComponentType<any>> = {
   [ModuleType.JobIntention]: JobIntentionEditor,
@@ -35,6 +44,7 @@ const EDITOR_MAP: Record<string, React.ComponentType<any>> = {
   [ModuleType.Awards]: AwardsEditor,
   [ModuleType.Hobbies]: HobbiesEditor,
   [ModuleType.SelfEvaluation]: SelfEvaluationEditor,
+  [ModuleType.Custom]: CustomModuleEditor,
 }
 
 export default function EditorPage() {
@@ -50,22 +60,37 @@ export default function EditorPage() {
   })
   const [showModuleSelector, setShowModuleSelector] = useState(false)
   const [activeTab, setActiveTab] = useState<'edit' | 'preview'>('edit')
+  const [templateConfig, setTemplateConfig] = useState<TemplateConfig | undefined>(undefined)
+  const [photoUploading, setPhotoUploading] = useState(false)
 
   // Load existing resume or draft
   useEffect(() => {
     if (id) {
       getResume(id).then(res => {
-        if (res.code === 0 && res.data) setResume(res.data as Resume)
+        if (res.code === 0 && res.data) setResume(normalizeResume(res.data as Resume))
       })
     } else {
       const draft = getLocalDraft()
       if (draft) {
         try {
-          setResume(draft)
+          setResume(normalizeResume(draft))
         } catch (e) {}
       }
     }
   }, [])
+
+  useEffect(() => {
+    if (!resume.templateId || resume.templateId === 'default') {
+      setTemplateConfig(undefined)
+      return
+    }
+
+    getTemplateById(resume.templateId).then(res => {
+      if (res.code === 0 && res.data) {
+        setTemplateConfig(res.data.config)
+      }
+    }).catch(() => {})
+  }, [resume.templateId])
 
   // Auto-save draft
   useEffect(() => {
@@ -77,13 +102,13 @@ export default function EditorPage() {
     setResume(prev => ({ ...prev, basicInfo: { ...prev.basicInfo, [field]: value } }))
   }
 
-  const addModule = (type: ModuleType) => {
+  const addModule = (type: ModuleType, customTitle?: string) => {
     const meta = MODULE_META[type]
     const newModule: ResumeModule = {
       type,
-      title: meta.label,
+      title: customTitle || meta.label,
       order: resume.modules.length,
-      fields: type === ModuleType.SelfEvaluation || type === ModuleType.JobIntention ? {} : [],
+      fields: createDefaultFields(type),
       visible: true,
     }
     setResume(prev => ({ ...prev, modules: [...prev.modules, newModule] }))
@@ -97,10 +122,18 @@ export default function EditorPage() {
     }))
   }
 
-  const updateModuleFields = (idx: number, fields: Record<string, any>) => {
+  const updateModuleFields = (idx: number, fields: Record<string, any> | any[]) => {
     setResume(prev => {
       const modules = [...prev.modules]
       modules[idx] = { ...modules[idx], fields }
+      return { ...prev, modules }
+    })
+  }
+
+  const updateModuleTitle = (idx: number, title: string) => {
+    setResume(prev => {
+      const modules = [...prev.modules]
+      modules[idx] = { ...modules[idx], title }
       return { ...prev, modules }
     })
   }
@@ -146,8 +179,58 @@ export default function EditorPage() {
     Taro.navigateTo({ url: '/pages/preview/index' })
   }
 
-  const handlePickPhoto = () => {
-    Taro.navigateTo({ url: '/pages/photo/index' })
+  const handlePickPhoto = async () => {
+    if (photoUploading) return
+
+    try {
+      const chooseRes = await Taro.chooseImage({
+        count: 1,
+        sizeType: ['original'],
+        sourceType: ['album', 'camera'],
+      })
+      const picked = chooseRes.tempFiles?.[0]
+      const filePath = picked?.path || chooseRes.tempFilePaths?.[0]
+      if (!filePath) return
+
+      const sourceSize = picked?.size ?? await getFileSize(filePath)
+      if (sourceSize > MAX_PHOTO_SIZE) {
+        Taro.showToast({ title: '图片不能超过5M', icon: 'none' })
+        return
+      }
+
+      const imageInfo = await Taro.getImageInfo({ src: filePath })
+      if (!isSupportedPhoto(filePath, imageInfo.type, picked?.type)) {
+        Taro.showToast({ title: '仅支持 png/jpg/jpeg/jepg', icon: 'none' })
+        return
+      }
+
+      setPhotoUploading(true)
+      Taro.showLoading({ title: '处理照片中...' })
+
+      const compressed = await compressPhoto(filePath, sourceSize)
+      if (compressed.size > TARGET_PHOTO_SIZE) {
+        Taro.hideLoading()
+        Taro.showToast({ title: '照片压缩失败，请更换图片', icon: 'none' })
+        return
+      }
+
+      Taro.showLoading({ title: '上传中...' })
+      const uploadRes = await Taro.cloud.uploadFile({
+        cloudPath: `resume-photos/${Date.now()}-${Math.random().toString(36).slice(2)}.${cloudPathExt(imageInfo.type, filePath)}`,
+        filePath: compressed.path,
+      })
+
+      updateBasicInfo('photoUrl', uploadRes.fileID)
+      Taro.hideLoading()
+      Taro.showToast({ title: '照片已上传', icon: 'success' })
+    } catch (e: any) {
+      Taro.hideLoading()
+      if (!String(e?.errMsg || e?.message || '').includes('cancel')) {
+        Taro.showToast({ title: '照片上传失败', icon: 'none' })
+      }
+    } finally {
+      setPhotoUploading(false)
+    }
   }
 
   const sortedModules = [...resume.modules].sort((a, b) => a.order - b.order)
@@ -185,14 +268,17 @@ export default function EditorPage() {
             <View className='bg-white rounded-2xl mb-3 overflow-hidden shadow-card'>
               <Text className='block px-4 py-3 font-semibold text-gray-800'>基本信息</Text>
 
-              <View className='flex justify-center py-4' onClick={handlePickPhoto}>
+              <View className='flex flex-col items-center py-4' onClick={handlePickPhoto}>
                 {resume.basicInfo.photoUrl ? (
-                  <Image src={resume.basicInfo.photoUrl} className='w-20 h-24 rounded-lg' mode='aspectFill' />
+                  <Image src={resume.basicInfo.photoUrl} className='w-20 h-24 rounded-lg bg-gray-100' mode='aspectFill' />
                 ) : (
                   <View className='w-20 h-24 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center'>
-                    <Text className='text-gray-500 text-xs'>添加证件照</Text>
+                    <Text className='text-gray-500 text-xs'>{photoUploading ? '处理中' : '添加证件照'}</Text>
                   </View>
                 )}
+                <Text className='text-xs text-gray-400 mt-2'>
+                  {resume.basicInfo.photoUrl ? '点击更换照片' : 'PNG/JPG/JPEG，≤5M'}
+                </Text>
               </View>
 
               <View className='border-b border-gray-100'>
@@ -223,7 +309,7 @@ export default function EditorPage() {
                   onInput={e => updateBasicInfo('age', parseInt(e.detail.value) || 0)} />
               </View>
               <View className='border-b border-gray-100'>
-                <Input className='px-4 py-4 text-sm' placeholder='联系方式 *' type='phone' value={resume.basicInfo.phone}
+                <Input className='px-4 py-4 text-sm' placeholder='联系方式 *' value={resume.basicInfo.phone}
                   onInput={e => updateBasicInfo('phone', e.detail.value)} />
               </View>
               <View className='border-b border-gray-100'>
@@ -260,6 +346,8 @@ export default function EditorPage() {
                     {EditorComponent && (
                       <EditorComponent
                         value={mod.fields}
+                        title={mod.title}
+                        onTitleChange={(title: string) => updateModuleTitle(idx, title)}
                         onChange={(fields: any) => updateModuleFields(idx, fields)}
                       />
                     )}
@@ -277,7 +365,7 @@ export default function EditorPage() {
         )}
 
         {activeTab === 'preview' && (
-          <ResumeRenderer resume={resume} />
+          <ResumeRenderer resume={resume} templateConfig={templateConfig} />
         )}
       </View>
 
@@ -302,4 +390,64 @@ export default function EditorPage() {
       />
     </View>
   )
+}
+
+function createDefaultFields(type: ModuleType): Record<string, any> | any[] {
+  if (type === ModuleType.SelfEvaluation || type === ModuleType.JobIntention) return {}
+  if (type === ModuleType.Custom) return { entries: [{ fields: { 字段1: '' } }] }
+  return []
+}
+
+async function getFileSize(filePath: string): Promise<number> {
+  const info = await Taro.getFileInfo({ filePath })
+  if ('size' in info) return info.size
+  throw new Error(info.errMsg)
+}
+
+async function compressPhoto(filePath: string, sourceSize: number): Promise<{ path: string; size: number }> {
+  if (sourceSize <= TARGET_PHOTO_SIZE) {
+    return { path: filePath, size: sourceSize }
+  }
+
+  let best = { path: filePath, size: sourceSize }
+
+  for (const width of PHOTO_WIDTH_STEPS) {
+    for (const quality of PHOTO_QUALITY_STEPS) {
+      try {
+        const res = await Taro.compressImage({
+          src: filePath,
+          quality,
+          compressedWidth: width,
+        })
+        const size = await getFileSize(res.tempFilePath)
+        if (size < best.size) {
+          best = { path: res.tempFilePath, size }
+        }
+        if (size <= TARGET_PHOTO_SIZE) return best
+      } catch (e) {
+        continue
+      }
+    }
+  }
+
+  return best
+}
+
+function isSupportedPhoto(filePath: string, imageType?: string, mimeType?: string): boolean {
+  const normalizedImageType = normalizeExt(imageType)
+  const normalizedMimeType = normalizeExt(mimeType?.split('/').pop())
+  const normalizedPathExt = normalizeExt(filePath.split('?')[0].split('#')[0].split('.').pop())
+
+  return [normalizedImageType, normalizedMimeType, normalizedPathExt].some(ext => PHOTO_EXTENSIONS.has(ext))
+}
+
+function cloudPathExt(imageType: string | undefined, filePath: string): 'jpg' | 'png' {
+  const ext = normalizeExt(imageType) || normalizeExt(filePath.split('?')[0].split('#')[0].split('.').pop())
+  return ext === 'png' ? 'png' : 'jpg'
+}
+
+function normalizeExt(ext?: string): string {
+  const normalized = (ext || '').trim().toLowerCase()
+  if (normalized === 'jpeg' || normalized === 'jepg') return 'jpg'
+  return normalized
 }

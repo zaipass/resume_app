@@ -33,6 +33,7 @@
     "@tarojs/runtime": "^3.6.23",
     "@tarojs/shared": "^3.6.23",
     "@tarojs/taro": "^3.6.23",
+    "pdfmake": "^0.3.9",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
   },

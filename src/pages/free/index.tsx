@@ -1,8 +1,9 @@
-import { View, Text, Image } from '@tarojs/components'
+import { View, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { listTemplates } from '../../services/cloud'
 import TabBar from '../../components/TabBar'
+import TemplateThumbnail from '../../components/TemplateThumbnail'
 import type { ResumeTemplate } from '../../types/template'
 
 export default function FreePage() {
@@ -41,10 +42,10 @@ export default function FreePage() {
           {templates.map((tpl) => (
             <View
               key={tpl._id}
-              className='w-template-card bg-white rounded-2xl overflow-hidden shadow-card'
+              className='w-template-card bg-white rounded-lg overflow-hidden shadow-card'
               onClick={() => handleSelect(tpl)}
             >
-              <Image src={tpl.thumbnail} className='w-full h-48' mode='aspectFill' />
+              <TemplateThumbnail template={tpl} />
               <View className='p-3'>
                 <Text className='text-sm font-medium text-gray-800'>{tpl.name}</Text>
                 <View className='flex items-center mt-1'>

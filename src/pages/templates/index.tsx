@@ -1,13 +1,10 @@
-import { View, Text, Image } from '@tarojs/components'
+import { View, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { listTemplates } from '../../services/cloud'
 import NavBar from '../../components/NavBar'
+import TemplateThumbnail from '../../components/TemplateThumbnail'
 import type { ResumeTemplate } from '../../types/template'
-
-function isColorThumbnail(val: string): boolean {
-  return /^#[0-9a-fA-F]{6}$/.test(val)
-}
 
 export default function TemplatesPage() {
   const [templates, setTemplates] = useState<ResumeTemplate[]>([])
@@ -42,19 +39,10 @@ export default function TemplatesPage() {
           {templates.map((tpl) => (
             <View
               key={tpl._id}
-              className='w-template-card bg-white rounded-2xl overflow-hidden shadow-card'
+              className='w-template-card bg-white rounded-lg overflow-hidden shadow-card'
               onClick={() => handleSelect(tpl)}
             >
-              {isColorThumbnail(tpl.thumbnail) ? (
-                <View
-                  className='w-full h-48 flex items-center justify-center'
-                  style={`background-color: ${tpl.thumbnail};`}
-                >
-                  <Text className='text-white text-lg font-bold'>{tpl.name}</Text>
-                </View>
-              ) : (
-                <Image src={tpl.thumbnail} className='w-full h-48' mode='aspectFill' />
-              )}
+              <TemplateThumbnail template={tpl} />
               <View className='p-3 flex items-center justify-between'>
                 <Text className='text-sm text-gray-800'>{tpl.name}</Text>
                 <View

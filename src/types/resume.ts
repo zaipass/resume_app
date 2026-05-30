@@ -44,8 +44,16 @@ export interface ResumeModule {
   type: ModuleType
   order: number
   title: string
-  fields: Record<string, any>
+  fields: Record<string, any> | any[]
   visible?: boolean  // 默认 true，false 表示在预览中隐藏
+}
+
+export interface CustomModuleEntry {
+  fields: Record<string, string>
+}
+
+export interface CustomModuleFields {
+  entries: CustomModuleEntry[]
 }
 
 // 模块颜色映射（用于 UI 多彩展示）
