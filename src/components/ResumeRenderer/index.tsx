@@ -33,7 +33,9 @@ const LEFT_COLUMN_TYPES = new Set([
 
 export default function ResumeRenderer({ resume, templateConfig }: Props) {
   const { basicInfo, modules } = resume
-  const sorted = [...modules].sort((a, b) => a.order - b.order)
+  const sorted = [...modules]
+    .filter(m => m.visible !== false)
+    .sort((a, b) => a.order - b.order)
   const primaryColor = templateConfig?.primaryColor || '#1d4ed8'
   const fontSize = templateConfig?.fontSize || 11
   const fontFamily = templateConfig?.fontFamily || 'PingFang SC'
