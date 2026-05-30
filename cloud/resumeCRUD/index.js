@@ -54,6 +54,19 @@ exports.main = async (event, context) => {
       return { code: 0, data: result.data, message: 'ok' }
     }
 
+    case 'getTemplate': {
+      const { id } = event
+      if (!id) return { code: -1, message: '缺少模板 ID' }
+      const templates = db.collection('templates')
+      try {
+        const doc = await templates.doc(id).get()
+        if (doc.data) return { code: 0, data: doc.data, message: 'ok' }
+        return { code: -1, message: '模板不存在' }
+      } catch (e) {
+        return { code: -1, message: '模板不存在' }
+      }
+    }
+
     default:
       return { code: -1, message: '未知操作' }
   }
