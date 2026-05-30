@@ -2,13 +2,15 @@ import { View, Text, Button } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { getLocalDraft } from '../../utils/storage'
-import { generatePDF } from '../../services/cloud'
+import { generatePDF, getTemplateById } from '../../services/cloud'
 import NavBar from '../../components/NavBar'
 import ResumeRenderer from '../../components/ResumeRenderer'
 import type { Resume } from '../../types/resume'
+import type { TemplateConfig } from '../../types/template'
 
 export default function PreviewPage() {
   const [resume, setResume] = useState<Resume | null>(null)
+  const [templateConfig, setTemplateConfig] = useState<TemplateConfig | undefined>(undefined)
   const [generating, setGenerating] = useState(false)
 
   useEffect(() => {
@@ -16,6 +18,13 @@ export default function PreviewPage() {
     if (draft) {
       try {
         setResume(draft)
+        if (draft.templateId && draft.templateId !== 'default') {
+          getTemplateById(draft.templateId).then(res => {
+            if (res.code === 0 && res.data) {
+              setTemplateConfig(res.data.config)
+            }
+          })
+        }
       } catch (e) {}
     }
   }, [])
@@ -56,11 +65,11 @@ export default function PreviewPage() {
     <View className='min-h-screen'>
       <NavBar title='简历预览' />
       <View className='py-3'>
-        <ResumeRenderer resume={resume} />
+        <ResumeRenderer resume={resume} templateConfig={templateConfig} />
       </View>
       <View className='fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-3'>
-        <View className='w-full text-white text-center rounded-full py-3 font-medium bg-gray-800'
-          style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
+        <View className='w-full text-white text-center rounded-full py-3 font-medium bg-coral-500'
+          style='box-shadow: 0 4px 12px rgba(255,107,74,0.3)'
           onClick={handleGeneratePDF}>
           <Text>{generating ? '生成中...' : '生成 PDF'}</Text>
         </View>
