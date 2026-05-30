@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import { listResumes, deleteResume } from '../../services/cloud'
 import NavBar from '../../components/NavBar'
 import EmptyState from '../../components/EmptyState'
+import TabBar from '../../components/TabBar'
 import type { Resume } from '../../types/resume'
 
 export default function MinePage() {
@@ -45,7 +46,7 @@ export default function MinePage() {
   }
 
   return (
-    <View className='min-h-screen'>
+    <View className='min-h-screen pb-20'>
       <NavBar title='我的简历' showBack={false} rightText='新建' onRightClick={handleCreate} />
 
       {resumes.length === 0 ? (
@@ -86,6 +87,7 @@ export default function MinePage() {
           ))}
         </View>
       )}
+      <TabBar current='mine' />
     </View>
   )
 }

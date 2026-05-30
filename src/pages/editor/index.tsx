@@ -176,14 +176,14 @@ export default function EditorPage() {
             </View>
             <View className='flex items-center pr-4 gap-6'>
               <View className='flex items-center' onClick={() => updateBasicInfo('gender', '男')}>
-                <View className={`w-5 h-5 rounded-full border-2 mr-2 flex items-center justify-center ${resume.basicInfo.gender === '男' ? 'border-gray-800' : 'border-gray-300'}`}>
-                  {resume.basicInfo.gender === '男' && <View className='w-3 h-3 rounded-full bg-gray-800' />}
+                <View className={`w-5 h-5 rounded-full border-2 mr-2 flex items-center justify-center ${resume.basicInfo.gender === '男' ? 'border-coral-500' : 'border-gray-300'}`}>
+                  {resume.basicInfo.gender === '男' && <View className='w-3 h-3 rounded-full bg-coral-500' />}
                 </View>
                 <Text className='text-sm'>男</Text>
               </View>
               <View className='flex items-center' onClick={() => updateBasicInfo('gender', '女')}>
-                <View className={`w-5 h-5 rounded-full border-2 mr-2 flex items-center justify-center ${resume.basicInfo.gender === '女' ? 'border-gray-800' : 'border-gray-300'}`}>
-                  {resume.basicInfo.gender === '女' && <View className='w-3 h-3 rounded-full bg-gray-800' />}
+                <View className={`w-5 h-5 rounded-full border-2 mr-2 flex items-center justify-center ${resume.basicInfo.gender === '女' ? 'border-coral-500' : 'border-gray-300'}`}>
+                  {resume.basicInfo.gender === '女' && <View className='w-3 h-3 rounded-full bg-coral-500' />}
                 </View>
                 <Text className='text-sm'>女</Text>
               </View>
@@ -244,12 +244,12 @@ export default function EditorPage() {
 
       {/* Bottom bar */}
       <View className='fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-3 flex gap-3'>
-        <View className='flex-1 border border-gray-300 text-gray-700 rounded-full py-3 text-center font-medium text-sm'
+        <View className='flex-1 border border-coral-200 text-coral-500 rounded-full py-3 text-center font-medium text-sm'
           onClick={handleSave}>
           <Text>保存草稿</Text>
         </View>
-        <View className='flex-1 text-white rounded-full py-3 text-center font-medium text-sm bg-gray-800'
-          style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
+        <View className='flex-1 text-white rounded-full py-3 text-center font-medium text-sm bg-coral-500'
+          style='box-shadow: 0 4px 12px rgba(255,107,74,0.3)'
           onClick={handlePreview}>
           <Text>预览简历</Text>
         </View>

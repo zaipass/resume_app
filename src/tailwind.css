@@ -2,6 +2,12 @@
 @import "tailwindcss/utilities";
 
 @theme {
+  --color-coral-50: #FFF0ED;
+  --color-coral-100: #FFE0DA;
+  --color-coral-200: #FFC1B7;
+  --color-coral-400: #FF7E67;
+  --color-coral-500: #FF6B4A;
+  --color-coral-600: #E8543A;
   --color-purple-50: #EDE7F6;
   --color-purple-100: #D1C4E9;
   --color-purple-200: #B39DDB;

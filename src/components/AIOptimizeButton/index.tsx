@@ -32,8 +32,8 @@ export default function AIOptimizeButton({ text, moduleType, fieldName, onOptimi
   }
 
   return (
-    <View className='ml-2 px-3 py-1 rounded-full bg-purple-500'
-      style='box-shadow: 0 2px 8px rgba(103,58,183,0.25)'
+    <View className='ml-2 px-3 py-1 rounded-full bg-coral-500'
+      style='box-shadow: 0 2px 8px rgba(255,107,74,0.25)'
       onClick={handleAI}>
       <Text className='text-xs text-white'>AI优化</Text>
     </View>
