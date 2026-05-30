@@ -1,5 +1,7 @@
 import Taro from '@tarojs/taro'
 import type { CloudCallResult, AiOptimizeParams, GeneratePDFParams, ProcessPhotoParams } from '../types/cloud'
+import { ResumeTemplate } from '../types/template'
+import { LOCAL_TEMPLATES, getLocalTemplateById } from '../data/templates'
 
 const callFunction = async <T>(name: string, data: Record<string, any> = {}): Promise<CloudCallResult<T>> => {
   try {
@@ -26,4 +28,29 @@ export const generatePDF = (params: GeneratePDFParams) => callFunction<{ fileID:
 export const processPhoto = (params: ProcessPhotoParams) => callFunction<{ fileID: string }>('processPhoto', params)
 
 // 模板
-export const listTemplates = () => callFunction('resumeCRUD', { action: 'listTemplates' })
+export const listTemplates = async (): Promise<CloudCallResult<ResumeTemplate[]>> => {
+  try {
+    const res = await callFunction<ResumeTemplate[]>('resumeCRUD', { action: 'listTemplates' })
+    if (res.code === 0 && res.data && res.data.length > 0) {
+      return res
+    }
+  } catch (e) {
+    // Cloud not available, fall through to local
+  }
+  return { code: 0, data: LOCAL_TEMPLATES, message: 'ok (local)' }
+}
+
+export const getTemplateById = async (id: string): Promise<CloudCallResult<ResumeTemplate>> => {
+  if (!id) return { code: -1, message: '缺少模板 ID' }
+  try {
+    const res = await callFunction<ResumeTemplate>('resumeCRUD', { action: 'getTemplate', id })
+    if (res.code === 0 && res.data) {
+      return res
+    }
+  } catch (e) {
+    // Cloud not available, fall through to local
+  }
+  const local = getLocalTemplateById(id)
+  if (local) return { code: 0, data: local, message: 'ok (local)' }
+  return { code: -1, message: '模板不存在' }
+}
