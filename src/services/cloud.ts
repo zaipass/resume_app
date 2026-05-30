@@ -1,6 +1,6 @@
 import Taro from '@tarojs/taro'
 import type { CloudCallResult, AiOptimizeParams, GeneratePDFParams, ProcessPhotoParams } from '../types/cloud'
-import { ResumeTemplate } from '../types/template'
+import type { ResumeTemplate } from '../types/template'
 import { LOCAL_TEMPLATES, getLocalTemplateById } from '../data/templates'
 
 const callFunction = async <T>(name: string, data: Record<string, any> = {}): Promise<CloudCallResult<T>> => {
