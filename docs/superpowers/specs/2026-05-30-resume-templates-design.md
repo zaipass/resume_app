@@ -60,7 +60,6 @@
 |------|----------|
 | `src/services/cloud.ts` | `listTemplates()` 和 `getTemplate(id)` 新增本地数据兜底 |
 | `src/components/ResumeRenderer/index.tsx` | 接收 `templateConfig` prop，应用主题色、字体、字号、布局 |
-| `src/pages/editor/index.tsx` | 根据 templateId 加载模板配置，传给 ResumeRenderer |
 | `src/pages/preview/index.tsx` | 根据 templateId 加载模板配置，传给 ResumeRenderer |
 | `src/pages/templates/index.tsx` | 处理 thumbnail 为纯色标记的情况，渲染色块+名称 |
 
