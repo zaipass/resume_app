@@ -5,6 +5,10 @@ import { listTemplates } from '../../services/cloud'
 import NavBar from '../../components/NavBar'
 import type { ResumeTemplate } from '../../types/template'
 
+function isColorThumbnail(val: string): boolean {
+  return /^#[0-9a-fA-F]{6}$/.test(val)
+}
+
 export default function TemplatesPage() {
   const [templates, setTemplates] = useState<ResumeTemplate[]>([])
   const [selectedId, setSelectedId] = useState<string>('')
@@ -41,12 +45,21 @@ export default function TemplatesPage() {
               className='w-template-card bg-white rounded-2xl overflow-hidden shadow-card'
               onClick={() => handleSelect(tpl)}
             >
-              <Image src={tpl.thumbnail} className='w-full h-48' mode='aspectFill' />
+              {isColorThumbnail(tpl.thumbnail) ? (
+                <View
+                  className='w-full h-48 flex items-center justify-center'
+                  style={`background-color: ${tpl.thumbnail};`}
+                >
+                  <Text className='text-white text-lg font-bold'>{tpl.name}</Text>
+                </View>
+              ) : (
+                <Image src={tpl.thumbnail} className='w-full h-48' mode='aspectFill' />
+              )}
               <View className='p-3 flex items-center justify-between'>
                 <Text className='text-sm text-gray-800'>{tpl.name}</Text>
                 <View
                   className={`w-5 h-5 rounded-full border-2 ${
-                    selectedId === tpl._id ? 'bg-gray-800 border-gray-800' : 'border-gray-200'
+                    selectedId === tpl._id ? 'bg-coral-500 border-coral-500' : 'border-gray-200'
                   }`}
                 />
               </View>
