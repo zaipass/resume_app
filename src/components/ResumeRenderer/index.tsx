@@ -41,6 +41,7 @@ export default function ResumeRenderer({ resume, templateConfig }: Props) {
   const spacing = templateConfig?.spacing ?? 6
 
   function renderModule(mod: typeof sorted[0]) {
+    // spacing unit * 2 = pixel gap between modules
     return (
       <View key={`${mod.type}-${mod.order}`} style={{ marginBottom: `${spacing * 2}px` }}>
         <Text
@@ -108,7 +109,9 @@ export default function ResumeRenderer({ resume, templateConfig }: Props) {
           {[basicInfo.age && `${basicInfo.age}岁`, basicInfo.gender, basicInfo.location]
             .filter(Boolean).join(' · ')}
         </Text>
-        <Text className='text-xs block text-white opacity-80'>{basicInfo.phone} | {basicInfo.email}</Text>
+        <Text className='text-xs block text-white opacity-80'>
+          {[basicInfo.phone, basicInfo.email].filter(Boolean).join(' | ')}
+        </Text>
       </View>
 
       {layout === 'two-column' ? (
