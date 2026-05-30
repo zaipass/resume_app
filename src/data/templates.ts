@@ -1,18 +1,5 @@
 import type { ResumeTemplate } from '../types/template'
 
-export const TEMPLATE_THUMBNAIL_COLORS: Record<string, string> = {
-  'classic-blue': '#2563EB',
-  'navy-business': '#1E3A5F',
-  'teal-fresh': '#0D9488',
-  'warm-orange': '#EA580C',
-  'elegant-purple': '#7C3AED',
-  'minimal-charcoal': '#1F2937',
-  'dual-business': '#1E3A5F',
-  'dual-modern': '#0891B2',
-  'rose-pink': '#E11D48',
-  'classic-gray': '#4B5563',
-}
-
 export const LOCAL_TEMPLATES: ResumeTemplate[] = [
   {
     _id: 'classic-blue',
