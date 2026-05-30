@@ -10,6 +10,7 @@ export enum ModuleType {
   Awards = 'awards',
   Hobbies = 'hobbies',
   SelfEvaluation = 'selfEvaluation',
+  Custom = 'custom',
 }
 
 // 模块元信息（用于 UI 展示和选择）
@@ -24,6 +25,7 @@ export const MODULE_META: Record<ModuleType, { label: string; icon: string }> = 
   [ModuleType.Awards]: { label: '奖项证书', icon: 'award' },
   [ModuleType.Hobbies]: { label: '兴趣爱好', icon: 'hobby' },
   [ModuleType.SelfEvaluation]: { label: '自我评价', icon: 'self' },
+  [ModuleType.Custom]: { label: '自定义', icon: 'custom' },
 }
 
 // 基本信息
@@ -43,6 +45,7 @@ export interface ResumeModule {
   order: number
   title: string
   fields: Record<string, any>
+  visible?: boolean  // 默认 true，false 表示在预览中隐藏
 }
 
 // 模块颜色映射（用于 UI 多彩展示）
@@ -57,6 +60,7 @@ export const MODULE_COLORS: Record<ModuleType, 'purple' | 'blue' | 'green' | 'or
   [ModuleType.Awards]: 'orange',
   [ModuleType.Hobbies]: 'pink',
   [ModuleType.SelfEvaluation]: 'pink',
+  [ModuleType.Custom]: 'teal',
 }
 
 // 模块 Emoji 图标
@@ -71,6 +75,7 @@ export const MODULE_EMOJI: Record<ModuleType, string> = {
   [ModuleType.Awards]: '🏆',
   [ModuleType.Hobbies]: '🎨',
   [ModuleType.SelfEvaluation]: '✍️',
+  [ModuleType.Custom]: '📋',
 }
 
 // 简历
