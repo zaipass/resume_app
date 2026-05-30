@@ -53,11 +53,11 @@ export default function MinePage() {
       ) : (
         <View className='p-3'>
           {resumes.map((r) => (
-            <View key={r._id} className='bg-white rounded-xl p-4 mb-3 shadow-card'>
+            <View key={r._id} className='bg-white rounded-2xl p-4 mb-3 shadow-card'>
               <View className='flex items-center justify-between mb-2'>
                 <Text className='font-medium text-gray-800'>{r.title}</Text>
-                <Text className={`text-xs px-2.5 py-1 rounded-full ${
-                  r.status === 'draft' ? 'bg-warm-50 text-warm-500' : 'bg-green-50 text-green-600'
+                <Text className={`text-xs px-3 py-1 rounded-full ${
+                  r.status === 'draft' ? 'bg-blue-50 text-blue-500' : 'bg-green-50 text-green-600'
                 }`}>
                   {r.status === 'draft' ? '草稿' : '已生成'}
                 </Text>
@@ -66,9 +66,9 @@ export default function MinePage() {
                 更新于 {r.updatedAt ? new Date(r.updatedAt).toLocaleString() : ''}
               </Text>
               <View className='flex gap-4'>
-                <Text className='text-coral-400 text-sm font-medium' onClick={() => handleEdit(r._id!)}>编辑</Text>
+                <Text className='text-gray-500 text-sm font-medium' onClick={() => handleEdit(r._id!)}>编辑</Text>
                 {r.pdfFileID && (
-                  <Text className='text-coral-400 text-sm font-medium'
+                  <Text className='text-gray-500 text-sm font-medium'
                     onClick={async () => {
                       try {
                         const res = await Taro.cloud.downloadFile({ fileID: r.pdfFileID! })

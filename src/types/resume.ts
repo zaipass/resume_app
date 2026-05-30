@@ -45,6 +45,34 @@ export interface ResumeModule {
   fields: Record<string, any>
 }
 
+// 模块颜色映射（用于 UI 多彩展示）
+export const MODULE_COLORS: Record<ModuleType, 'purple' | 'blue' | 'green' | 'orange' | 'pink' | 'teal'> = {
+  [ModuleType.JobIntention]: 'teal',
+  [ModuleType.Education]: 'purple',
+  [ModuleType.CampusExperience]: 'purple',
+  [ModuleType.Internship]: 'blue',
+  [ModuleType.WorkExperience]: 'blue',
+  [ModuleType.ProjectExperience]: 'teal',
+  [ModuleType.Skills]: 'green',
+  [ModuleType.Awards]: 'orange',
+  [ModuleType.Hobbies]: 'pink',
+  [ModuleType.SelfEvaluation]: 'pink',
+}
+
+// 模块 Emoji 图标
+export const MODULE_EMOJI: Record<ModuleType, string> = {
+  [ModuleType.JobIntention]: '🎯',
+  [ModuleType.Education]: '🎓',
+  [ModuleType.CampusExperience]: '🏫',
+  [ModuleType.Internship]: '💼',
+  [ModuleType.WorkExperience]: '🏢',
+  [ModuleType.ProjectExperience]: '📋',
+  [ModuleType.Skills]: '⚡',
+  [ModuleType.Awards]: '🏆',
+  [ModuleType.Hobbies]: '🎨',
+  [ModuleType.SelfEvaluation]: '✍️',
+}
+
 // 简历
 export interface Resume {
   _id?: string

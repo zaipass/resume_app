@@ -23,26 +23,26 @@ export default function CampusExperienceEditor({ value, onChange }: Props) {
   return (
     <View className='p-4'>
       {items.map((item, idx) => (
-        <View key={idx} className='mb-4 p-3 bg-gray-50 rounded-lg'>
+        <View key={idx} className='mb-4 p-3 bg-gray-50 rounded-xl'>
           <View className='flex justify-between mb-2'>
             <Text className='text-sm font-medium'>在校经历 {idx + 1}</Text>
             <Text className='text-xs text-red-400 font-medium' onClick={() => remove(idx)}>删除</Text>
           </View>
-          <Input className='border-b border-gray-100 py-2.5 text-sm mb-2' placeholder='组织/社团名称' value={item.org} onInput={e => update(idx, 'org', e.detail.value)} />
-          <Input className='border-b border-gray-100 py-2.5 text-sm mb-2' placeholder='担任职务' value={item.role} onInput={e => update(idx, 'role', e.detail.value)} />
+          <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='组织/社团名称' value={item.org} onInput={e => update(idx, 'org', e.detail.value)} />
+          <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='担任职务' value={item.role} onInput={e => update(idx, 'role', e.detail.value)} />
           <View className='flex gap-3 mb-2'>
-            <Input className='flex-1 border-b border-gray-100 py-2.5 text-sm' placeholder='开始日期' value={item.startDate} onInput={e => update(idx, 'startDate', e.detail.value)} />
-            <Input className='flex-1 border-b border-gray-100 py-2.5 text-sm' placeholder='结束日期' value={item.endDate} onInput={e => update(idx, 'endDate', e.detail.value)} />
+            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='开始日期' value={item.startDate} onInput={e => update(idx, 'startDate', e.detail.value)} />
+            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='结束日期' value={item.endDate} onInput={e => update(idx, 'endDate', e.detail.value)} />
           </View>
           <View className='flex items-center justify-between mb-1'>
             <Text className='text-xs text-gray-500'>经历描述</Text>
             <AIOptimizeButton text={item.description} moduleType='campusExperience' fieldName='description' onOptimized={(v) => update(idx, 'description', v)} />
           </View>
-          <Textarea className='w-full h-24 p-3 bg-gray-50 rounded-lg text-sm mt-1' placeholder='描述在校经历' value={item.description} onInput={e => update(idx, 'description', e.detail.value)} />
+          <Textarea className='w-full h-24 p-3 bg-gray-50 rounded-xl text-sm mt-1' placeholder='描述在校经历' value={item.description} onInput={e => update(idx, 'description', e.detail.value)} />
         </View>
       ))}
-      <View className='py-3 border border-dashed border-coral-200 rounded-lg text-center' onClick={add}>
-        <Text className='text-coral-400 text-sm'>+ 添加在校经历</Text>
+      <View className='py-3 border border-dashed border-gray-300 rounded-2xl text-center' onClick={add}>
+        <Text className='text-gray-500 font-medium text-sm'>+ 添加在校经历</Text>
       </View>
     </View>
   )

@@ -98,16 +98,16 @@ export default function PhotoPage() {
       <View className='p-4'>
         {/* Photo source */}
         {!sourceTempPath ? (
-          <View className='w-full h-48 border-2 border-dashed border-coral-200 rounded-xl flex flex-col items-center justify-center bg-white mb-4'>
+          <View className='w-full h-48 border-2 border-dashed border-gray-300 rounded-2xl flex flex-col items-center justify-center bg-white mb-4'>
             <Text className='text-gray-400 mb-4'>请选择或拍摄照片</Text>
             <View className='flex gap-4'>
-              <View className='text-white text-sm font-medium rounded-full px-6 py-2'
-                style='background: linear-gradient(135deg, #FF6B6B, #FF8E53)'
+              <View className='text-white text-sm font-medium rounded-full px-6 py-2 bg-gray-800'
+                style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
                 onClick={handleChooseImage}>
                 <Text>相册选取</Text>
               </View>
-              <View className='text-white text-sm font-medium rounded-full px-6 py-2'
-                style='background: linear-gradient(135deg, #FF8E53, #FFA94D)'
+              <View className='text-white text-sm font-medium rounded-full px-6 py-2 bg-gray-800'
+                style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
                 onClick={handleTakePhoto}>
                 <Text>在线拍摄</Text>
               </View>
@@ -117,19 +117,19 @@ export default function PhotoPage() {
           <View className='mb-4'>
             <Image src={sourceTempPath} className='w-full h-48 rounded-lg' mode='aspectFit' />
             <View className='flex justify-center gap-4 mt-2'>
-              <Text className='text-coral-400 font-medium text-sm' onClick={handleChooseImage}>重新选择</Text>
-              <Text className='text-coral-400 font-medium text-sm' onClick={handleTakePhoto}>重新拍摄</Text>
+              <Text className='text-gray-500 font-medium text-sm' onClick={handleChooseImage}>重新选择</Text>
+              <Text className='text-gray-500 font-medium text-sm' onClick={handleTakePhoto}>重新拍摄</Text>
             </View>
           </View>
         )}
 
         {/* Size selection */}
-        <View className='bg-white rounded-xl p-4 mb-3 shadow-card'>
+        <View className='bg-white rounded-2xl p-4 mb-3 shadow-card'>
           <Text className='font-medium mb-3 block'>选择尺寸</Text>
           <View className='flex gap-3'>
             {sizeOptions.map(opt => (
               <View key={opt.key}
-                className={`flex-1 py-3 rounded-lg border text-center ${selectedSize === opt.key ? 'border-coral-400 text-coral-400 font-medium' : 'border-gray-100 text-gray-600'}`}
+                className={`flex-1 py-3 rounded-lg border text-center ${selectedSize === opt.key ? 'border-gray-800 text-gray-800 font-medium' : 'border-gray-100 text-gray-600'}`}
                 onClick={() => setSelectedSize(opt.key)}>
                 <Text className='font-medium block'>{opt.label}</Text>
                 <Text className='text-xs text-gray-400'>{opt.desc}</Text>
@@ -139,12 +139,12 @@ export default function PhotoPage() {
         </View>
 
         {/* Background color */}
-        <View className='bg-white rounded-xl p-4 mb-4 shadow-card'>
+        <View className='bg-white rounded-2xl p-4 mb-4 shadow-card'>
           <Text className='font-medium mb-3 block'>选择底色</Text>
           <View className='flex gap-3'>
             {bgOptions.map(opt => (
               <View key={opt.key}
-                className={`flex-1 flex items-center gap-2 py-3 px-4 rounded-lg border ${selectedBg === opt.key ? 'border-coral-400' : 'border-gray-100'}`}
+                className={`flex-1 flex items-center gap-2 py-3 px-4 rounded-lg border ${selectedBg === opt.key ? 'border-gray-800' : 'border-gray-100'}`}
                 onClick={() => setSelectedBg(opt.key)}>
                 <View className={`w-6 h-6 rounded-full border ${opt.className}`} />
                 <Text className='text-sm'>{opt.label}</Text>
@@ -154,8 +154,8 @@ export default function PhotoPage() {
         </View>
 
         {/* Generate button */}
-        <View className='w-full text-white text-center rounded-full py-3 font-medium mb-4'
-          style='background: linear-gradient(135deg, #FF6B6B, #FF8E53); box-shadow: 0 4px 12px rgba(255,107,107,0.3)'
+        <View className='w-full text-white text-center rounded-full py-3 font-medium mb-4 bg-gray-800'
+          style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
           onClick={handleProcess}>
           <Text>{processing ? '生成中...' : '生成证件照'}</Text>
         </View>
@@ -165,8 +165,8 @@ export default function PhotoPage() {
           <View>
             <Image src={resultFileID} className='w-full h-64 rounded-lg' mode='aspectFit' />
             <View className='flex gap-3 mt-3'>
-              <View className='flex-1 text-white text-center rounded-full py-3 font-medium'
-                style='background: linear-gradient(135deg, #22C55E, #4ADE80); box-shadow: 0 4px 12px rgba(34,197,94,0.3)'
+              <View className='flex-1 text-white text-center rounded-full py-3 font-medium bg-green-500'
+                style='box-shadow: 0 4px 12px rgba(76,175,80,0.3)'
                 onClick={handleSave}>
                 <Text>保存到相册</Text>
               </View>

@@ -38,7 +38,7 @@ export default function TemplatesPage() {
           {templates.map((tpl) => (
             <View
               key={tpl._id}
-              className='w-[48%] bg-white rounded-xl overflow-hidden shadow-card'
+              className='w-template-card bg-white rounded-2xl overflow-hidden shadow-card'
               onClick={() => handleSelect(tpl)}
             >
               <Image src={tpl.thumbnail} className='w-full h-48' mode='aspectFill' />
@@ -46,7 +46,7 @@ export default function TemplatesPage() {
                 <Text className='text-sm text-gray-800'>{tpl.name}</Text>
                 <View
                   className={`w-5 h-5 rounded-full border-2 ${
-                    selectedId === tpl._id ? 'bg-coral-400 border-coral-400' : 'border-gray-200'
+                    selectedId === tpl._id ? 'bg-gray-800 border-gray-800' : 'border-gray-200'
                   }`}
                 />
               </View>

@@ -12,7 +12,7 @@ interface FormInputProps {
 
 export default function FormInput({ label, required, value, placeholder, type = 'text', onChange, suffix }: FormInputProps) {
   return (
-    <View className='flex items-center px-4 py-3.5 bg-white border-b border-gray-100'>
+    <View className='flex items-center px-4 py-4 bg-white border-b border-gray-100'>
       <View className='w-24 flex items-center'>
         {required && <Text className='text-red-500 mr-1'>*</Text>}
         <Text className='text-sm text-gray-500'>{label}</Text>

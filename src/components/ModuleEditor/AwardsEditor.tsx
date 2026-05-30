@@ -22,18 +22,18 @@ export default function AwardsEditor({ value, onChange }: Props) {
   return (
     <View className='p-4'>
       {items.map((item, idx) => (
-        <View key={idx} className='mb-3 p-3 bg-gray-50 rounded-lg'>
+        <View key={idx} className='mb-3 p-3 bg-gray-50 rounded-xl'>
           <View className='flex justify-between mb-2'>
             <Text className='text-sm font-medium'>奖项 {idx + 1}</Text>
             <Text className='text-xs text-red-400 font-medium' onClick={() => remove(idx)}>删除</Text>
           </View>
-          <Input className='border-b border-gray-100 py-2.5 text-sm mb-2' placeholder='奖项/证书名称' value={item.name} onInput={e => update(idx, 'name', e.detail.value)} />
-          <Input className='border-b border-gray-100 py-2.5 text-sm mb-2' placeholder='获得时间' value={item.date} onInput={e => update(idx, 'date', e.detail.value)} />
-          <Input className='border-b border-gray-100 py-2.5 text-sm' placeholder='颁发机构' value={item.issuer} onInput={e => update(idx, 'issuer', e.detail.value)} />
+          <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='奖项/证书名称' value={item.name} onInput={e => update(idx, 'name', e.detail.value)} />
+          <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='获得时间' value={item.date} onInput={e => update(idx, 'date', e.detail.value)} />
+          <Input className='border-b border-gray-100 py-3 text-sm' placeholder='颁发机构' value={item.issuer} onInput={e => update(idx, 'issuer', e.detail.value)} />
         </View>
       ))}
-      <View className='py-3 border border-dashed border-coral-200 rounded-lg text-center' onClick={add}>
-        <Text className='text-coral-400 text-sm'>+ 添加奖项</Text>
+      <View className='py-3 border border-dashed border-gray-300 rounded-2xl text-center' onClick={add}>
+        <Text className='text-gray-500 font-medium text-sm'>+ 添加奖项</Text>
       </View>
     </View>
   )

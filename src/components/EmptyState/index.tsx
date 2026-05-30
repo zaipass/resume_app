@@ -13,8 +13,8 @@ export default function EmptyState({ icon, text, actionText, onAction }: EmptySt
       {icon && <Image src={icon} className='w-24 h-24 mb-4' />}
       <Text className='text-gray-400 mb-6'>{text}</Text>
       {actionText && (
-        <View className='px-6 py-2.5 text-white rounded-full'
-          style='background: linear-gradient(135deg, #FF6B6B, #FF8E53); box-shadow: 0 4px 12px rgba(255,107,107,0.3)'
+        <View className='px-6 py-3 text-white rounded-full bg-gray-800'
+          style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
           onClick={onAction}>
           <Text>{actionText}</Text>
         </View>

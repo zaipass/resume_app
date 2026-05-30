@@ -12,7 +12,7 @@ interface ModuleCardProps {
 export default function ModuleCard({ module, onEdit, onAI, onDelete }: ModuleCardProps) {
   const meta = MODULE_META[module.type]
   return (
-    <View className='mx-3 mb-3 bg-white rounded-lg shadow-sm overflow-hidden'>
+    <View className='mx-3 mb-3 bg-white rounded-2xl shadow-card overflow-hidden'>
       <View className='flex items-center justify-between px-4 py-3 bg-gray-50'>
         <Text className='font-medium'>{module.title || meta.label}</Text>
         <View className='flex gap-3'>

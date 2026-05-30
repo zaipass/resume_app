@@ -59,8 +59,8 @@ export default function PreviewPage() {
         <ResumeRenderer resume={resume} />
       </View>
       <View className='fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-3'>
-        <View className='w-full text-white text-center rounded-full py-3 font-medium'
-          style='background: linear-gradient(135deg, #FF6B6B, #FF8E53); box-shadow: 0 4px 12px rgba(255,107,107,0.3)'
+        <View className='w-full text-white text-center rounded-full py-3 font-medium bg-gray-800'
+          style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
           onClick={handleGeneratePDF}>
           <Text>{generating ? '生成中...' : '生成 PDF'}</Text>
         </View>

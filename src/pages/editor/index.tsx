@@ -142,79 +142,83 @@ export default function EditorPage() {
   const sortedModules = [...resume.modules].sort((a, b) => a.order - b.order)
 
   return (
-    <View className='min-h-screen bg-gray-100 pb-24'>
+    <View className='min-h-screen pb-24'>
       <NavBar title='编辑简历' rightText='预览' onRightClick={handlePreview} />
 
       <View className='p-3'>
         {/* Title */}
-        <View className='bg-white rounded-lg p-4 mb-3'>
-          <Input className='text-lg font-bold text-center' value={resume.title} placeholder='简历标题'
+        <View className='bg-white rounded-2xl p-4 mb-3 shadow-card'>
+          <Input className='text-lg font-bold text-center text-gray-800' value={resume.title} placeholder='简历标题'
             onInput={e => setResume(prev => ({ ...prev, title: e.detail.value }))} />
         </View>
 
         {/* Basic Info */}
-        <View className='bg-white rounded-lg mb-3 overflow-hidden'>
-          <Text className='block px-4 py-3 font-medium bg-gray-50'>基本信息</Text>
+        <View className='bg-white rounded-2xl mb-3 overflow-hidden shadow-card'>
+          <Text className='block px-4 py-3 font-semibold text-gray-800'>基本信息</Text>
 
           <View className='flex justify-center py-4' onClick={handlePickPhoto}>
             {resume.basicInfo.photoUrl ? (
-              <Image src={resume.basicInfo.photoUrl} className='w-20 h-24 rounded' mode='aspectFill' />
+              <Image src={resume.basicInfo.photoUrl} className='w-20 h-24 rounded-lg' mode='aspectFill' />
             ) : (
-              <View className='w-20 h-24 border-2 border-dashed border-gray-300 rounded flex items-center justify-center'>
-                <Text className='text-gray-400 text-xs'>添加证件照</Text>
+              <View className='w-20 h-24 border-2 border-dashed border-gray-300 rounded-lg flex items-center justify-center'>
+                <Text className='text-gray-500 text-xs'>添加证件照</Text>
               </View>
             )}
           </View>
 
-          <View className='border-b'>
-            <Input className='px-4 py-3 text-sm' placeholder='姓名 *' value={resume.basicInfo.name}
+          <View className='border-b border-gray-100'>
+            <Input className='px-4 py-4 text-sm' placeholder='姓名 *' value={resume.basicInfo.name}
               onInput={e => updateBasicInfo('name', e.detail.value)} />
           </View>
-          <View className='flex border-b'>
-            <View className='flex-1 px-4 py-3'>
+          <View className='flex border-b border-gray-100'>
+            <View className='flex-1 px-4 py-4'>
               <Text className='text-sm text-gray-500'>性别 *</Text>
             </View>
-            <View className='flex items-center pr-4 gap-4'>
+            <View className='flex items-center pr-4 gap-6'>
               <View className='flex items-center' onClick={() => updateBasicInfo('gender', '男')}>
-                <View className={`w-4 h-4 rounded-full border-2 mr-1 ${resume.basicInfo.gender === '男' ? 'border-blue-500 bg-blue-500' : 'border-gray-300'}`} />
+                <View className={`w-5 h-5 rounded-full border-2 mr-2 flex items-center justify-center ${resume.basicInfo.gender === '男' ? 'border-gray-800' : 'border-gray-300'}`}>
+                  {resume.basicInfo.gender === '男' && <View className='w-3 h-3 rounded-full bg-gray-800' />}
+                </View>
                 <Text className='text-sm'>男</Text>
               </View>
               <View className='flex items-center' onClick={() => updateBasicInfo('gender', '女')}>
-                <View className={`w-4 h-4 rounded-full border-2 mr-1 ${resume.basicInfo.gender === '女' ? 'border-blue-500 bg-blue-500' : 'border-gray-300'}`} />
+                <View className={`w-5 h-5 rounded-full border-2 mr-2 flex items-center justify-center ${resume.basicInfo.gender === '女' ? 'border-gray-800' : 'border-gray-300'}`}>
+                  {resume.basicInfo.gender === '女' && <View className='w-3 h-3 rounded-full bg-gray-800' />}
+                </View>
                 <Text className='text-sm'>女</Text>
               </View>
             </View>
           </View>
-          <View className='border-b'>
-            <Input className='px-4 py-3 text-sm' placeholder='年龄 *' type='number' value={String(resume.basicInfo.age || '')}
+          <View className='border-b border-gray-100'>
+            <Input className='px-4 py-4 text-sm' placeholder='年龄 *' type='number' value={String(resume.basicInfo.age || '')}
               onInput={e => updateBasicInfo('age', parseInt(e.detail.value) || 0)} />
           </View>
-          <View className='border-b'>
-            <Input className='px-4 py-3 text-sm' placeholder='联系方式 *' type='phone' value={resume.basicInfo.phone}
+          <View className='border-b border-gray-100'>
+            <Input className='px-4 py-4 text-sm' placeholder='联系方式 *' type='phone' value={resume.basicInfo.phone}
               onInput={e => updateBasicInfo('phone', e.detail.value)} />
           </View>
-          <View className='border-b'>
-            <Input className='px-4 py-3 text-sm' placeholder='邮箱 *' value={resume.basicInfo.email}
+          <View className='border-b border-gray-100'>
+            <Input className='px-4 py-4 text-sm' placeholder='邮箱 *' value={resume.basicInfo.email}
               onInput={e => updateBasicInfo('email', e.detail.value)} />
           </View>
           <View>
-            <Input className='px-4 py-3 text-sm' placeholder='现居城市（选填）' value={resume.basicInfo.location || ''}
+            <Input className='px-4 py-4 text-sm' placeholder='现居城市（选填）' value={resume.basicInfo.location || ''}
               onInput={e => updateBasicInfo('location', e.detail.value)} />
           </View>
         </View>
 
         {/* Module list */}
         <View className='mb-3'>
-          <View className='flex items-center justify-between px-1 mb-2'>
-            <Text className='font-medium'>模块管理</Text>
+          <View className='flex items-center justify-between px-1 mb-3'>
+            <Text className='font-semibold text-gray-800'>模块管理</Text>
           </View>
           {sortedModules.map((mod, idx) => {
             const EditorComponent = EDITOR_MAP[mod.type]
             return (
-              <View key={`${mod.type}-${idx}`} className='bg-white rounded-lg mb-3 overflow-hidden'>
-                <View className='flex items-center justify-between px-4 py-2 bg-gray-50'>
+              <View key={`${mod.type}-${idx}`} className='bg-white rounded-2xl mb-3 overflow-hidden shadow-card'>
+                <View className='flex items-center justify-between px-4 py-3 text-gray-600'>
                   <Text className='text-sm font-medium'>{mod.title}</Text>
-                  <View className='flex gap-2'>
+                  <View className='flex gap-3'>
                     <Text className='text-xs text-gray-400 px-1' onClick={() => moveModule(idx, 'up')}>↑</Text>
                     <Text className='text-xs text-gray-400 px-1' onClick={() => moveModule(idx, 'down')}>↓</Text>
                     <Text className='text-xs text-red-400 px-1' onClick={() => removeModule(idx)}>×</Text>
@@ -232,20 +236,23 @@ export default function EditorPage() {
         </View>
 
         {/* Add module button */}
-        <View className='py-3 border-2 border-dashed border-blue-300 rounded-lg text-center'
+        <View className='py-4 border-2 border-dashed border-gray-300 rounded-2xl text-center'
           onClick={() => setShowModuleSelector(true)}>
-          <Text className='text-blue-500'>+ 添加模块</Text>
+          <Text className='text-gray-500 font-medium text-sm'>+ 添加模块</Text>
         </View>
       </View>
 
       {/* Bottom bar */}
-      <View className='fixed bottom-0 left-0 right-0 bg-white border-t p-3 flex gap-3'>
-        <Button className='flex-1 bg-white border border-blue-500 text-blue-500 rounded-full py-2' onClick={handleSave}>
-          保存草稿
-        </Button>
-        <Button className='flex-1 bg-blue-500 text-white rounded-full py-2' onClick={handlePreview}>
-          预览简历
-        </Button>
+      <View className='fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 p-3 flex gap-3'>
+        <View className='flex-1 border border-gray-300 text-gray-700 rounded-full py-3 text-center font-medium text-sm'
+          onClick={handleSave}>
+          <Text>保存草稿</Text>
+        </View>
+        <View className='flex-1 text-white rounded-full py-3 text-center font-medium text-sm bg-gray-800'
+          style='box-shadow: 0 4px 12px rgba(0,0,0,0.15)'
+          onClick={handlePreview}>
+          <Text>预览简历</Text>
+        </View>
       </View>
 
       <ModuleSelector

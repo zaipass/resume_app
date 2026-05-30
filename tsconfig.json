@@ -2,10 +2,10 @@
   "compilerOptions": {
     "target": "ES2017",
     "useDefineForClassFields": true,
-    "module": "commonjs",
+    "module": "NodeNext",
     "removeComments": false,
     "preserveConstEnums": true,
-    "moduleResolution": "node",
+    "moduleResolution": "nodenext",
     "experimentalDecorators": true,
     "noImplicitAny": false,
     "allowSyntheticDefaultImports": true,
@@ -21,8 +21,7 @@
     "typeRoots": ["node_modules/@types"],
     "paths": {
       "@/*": ["./src/*"]
-    },
-    "baseUrl": "."
+    }
   },
   "include": ["src/**/*", "types/**/*", "config/**/*"],
   "compileOnSave": false

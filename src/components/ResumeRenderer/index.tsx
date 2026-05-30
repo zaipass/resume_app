@@ -26,7 +26,7 @@ export default function ResumeRenderer({ resume }: Props) {
   const sorted = [...modules].sort((a, b) => a.order - b.order)
 
   return (
-    <View className='bg-white shadow-card-lg rounded-xl p-6 mx-3 mb-20'>
+    <View className='bg-white shadow-card-lg rounded-2xl p-6 mx-3 mb-20'>
       {/* Header */}
       <View className='text-center mb-4'>
         {basicInfo.photoUrl && (
@@ -43,7 +43,7 @@ export default function ResumeRenderer({ resume }: Props) {
       {/* Module content */}
       {sorted.map((mod) => (
         <View key={`${mod.type}-${mod.order}`} className='mb-4'>
-          <Text className='text-base font-bold border-b-2 border-coral-400 pb-1 mb-2 block'>
+          <Text className='text-base font-bold border-b-2 border-gray-800 pb-1 mb-2 block'>
             {mod.title}
           </Text>
 

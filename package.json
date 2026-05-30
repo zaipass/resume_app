@@ -2,16 +2,25 @@
   "name": "resume_app",
   "version": "1.0.0",
   "description": "求职简历在线制作",
+  "engines": {
+    "node": ">=18"
+  },
   "templateInfo": {
     "name": "default",
     "typescript": true,
     "css": "sass"
   },
   "scripts": {
+    "prescript": "unset npm_config_prefix; if [ -s \"$HOME/.nvm/nvm.sh\" ]; then . \"$HOME/.nvm/nvm.sh\" && nvm use >/dev/null; fi;",
+    "prebuild:weapp": "npm run prescript",
     "build:weapp": "taro build --type weapp",
-    "dev:weapp": "npm run build:weapp -- --watch",
+    "predev:weapp": "npm run prescript",
+    "dev:weapp": "taro build --type weapp --watch",
+    "prebuild:h5": "npm run prescript",
     "build:h5": "taro build --type h5",
-    "dev:h5": "npm run build:h5 -- --watch"
+    "predev:h5": "npm run prescript",
+    "dev:h5": "taro build --type h5 --watch",
+    "postinstall": "weapp-tw patch"
   },
   "dependencies": {
     "@tarojs/binding-darwin-x64": "^3.6.23",
@@ -29,15 +38,16 @@
   },
   "devDependencies": {
     "@babel/core": "^7.8.0",
+    "@tailwindcss/postcss": "^4.3.0",
     "@tarojs/cli": "^3.6.23",
     "@tarojs/webpack5-runner": "^3.6.23",
     "@types/react": "^18.0.0",
     "autoprefixer": "^10.4.0",
     "babel-preset-taro": "^3.6.23",
     "postcss": "^8.4.0",
-    "tailwindcss": "^3.4.0",
-    "taro-plugin-tailwind": "latest",
+    "tailwindcss": "^4.3.0",
     "typescript": "^5.0.0",
+    "weapp-tailwindcss": "^4.12.0",
     "webpack": "^5.78.0"
   }
 }

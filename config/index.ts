@@ -1,6 +1,23 @@
 import { defineConfig, type UserConfigExport } from '@tarojs/cli'
 import devConfig from './dev'
 import prodConfig from './prod'
+import { UnifiedWebpackPluginV5 } from 'weapp-tailwindcss/webpack'
+import path from 'path'
+import fs from 'fs'
+import type { Compiler, WebpackPluginInstance } from 'webpack'
+
+// Prevent Taro from generating a nested project.config.json inside dist/,
+// which conflicts with the root project.config.json in WeChat DevTools.
+class CleanupProjectConfigPlugin implements WebpackPluginInstance {
+  apply(compiler: Compiler) {
+    compiler.hooks.done.tap('CleanupProjectConfigPlugin', () => {
+      const dest = path.resolve(__dirname, '../dist/project.config.json')
+      if (fs.existsSync(dest)) {
+        fs.unlinkSync(dest)
+      }
+    })
+  }
+}
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
 export default defineConfig(async (merge, { command, mode }) => {
@@ -16,7 +33,7 @@ export default defineConfig(async (merge, { command, mode }) => {
     },
     sourceRoot: 'src',
     outputRoot: 'dist',
-    plugins: ['taro-plugin-tailwind'],
+    plugins: [],
     defineConstants: {},
     copy: {
       patterns: [],
@@ -46,7 +63,26 @@ export default defineConfig(async (merge, { command, mode }) => {
             generateScopedName: '[name]__[local]___[hash:base64:5]'
           }
         }
-      }
+      },
+      webpackChain(chain) {
+        chain.merge({
+          plugin: {
+            cleanupProjectConfig: {
+              plugin: CleanupProjectConfigPlugin,
+            },
+            install: {
+              plugin: UnifiedWebpackPluginV5,
+              args: [{
+                appType: 'taro',
+                cssEntries: [
+                  path.resolve(__dirname, '../src/tailwind.css'),
+                ],
+                rem2rpx: true,
+              }],
+            },
+          },
+        })
+      },
     },
     h5: {
       publicPath: '/',
