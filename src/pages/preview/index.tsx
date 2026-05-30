@@ -1,4 +1,4 @@
-import { View, Text, Button } from '@tarojs/components'
+import { View, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { getLocalDraft } from '../../utils/storage'
@@ -23,9 +23,11 @@ export default function PreviewPage() {
             if (res.code === 0 && res.data) {
               setTemplateConfig(res.data.config)
             }
-          })
+          }).catch(() => {})
         }
-      } catch (e) {}
+      } catch (e) {
+        console.error('[Preview] failed to load draft:', e)
+      }
     }
   }, [])
 
