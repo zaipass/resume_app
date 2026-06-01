@@ -13,10 +13,10 @@ const sizeOptions = [
   { key: 'two-inch' as const, label: '二寸', desc: '413×579px' },
 ]
 
-const bgOptions: { key: BgColor; label: string; className: string }[] = [
-  { key: 'white', label: '白色', className: 'bg-white' },
-  { key: 'blue', label: '蓝色', className: 'bg-blue-500' },
-  { key: 'red', label: '红色', className: 'bg-red-500' },
+const bgOptions: { key: BgColor; label: string; hex: string }[] = [
+  { key: 'white', label: '白色', hex: '#FFFFFF' },
+  { key: 'blue', label: '蓝色', hex: '#438EDB' },
+  { key: 'red', label: '红色', hex: '#FF0000' },
 ]
 
 export default function PhotoPage() {
@@ -143,7 +143,7 @@ export default function PhotoPage() {
               <View key={opt.key}
                 className={`flex-1 flex items-center gap-2 py-3 px-4 rounded-lg border ${selectedBg === opt.key ? 'border-coral-500' : 'border-gray-100'}`}
                 onClick={() => setSelectedBg(opt.key)}>
-                <View className={`w-6 h-6 rounded-full border ${opt.className}`} />
+                <View className='w-6 h-6 rounded-full border' style={`background-color: ${opt.hex}`} />
                 <Text className='text-sm'>{opt.label}</Text>
               </View>
             ))}
