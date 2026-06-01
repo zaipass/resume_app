@@ -98,7 +98,6 @@ Tab navigation: `index` | `free` | `share` | `mine` — rendered by `TabBar` com
 - **`src/utils/storage.ts`** — Local draft persistence (`saveLocalDraft`/`getLocalDraft`/`clearLocalDraft`) using `Taro.setStorageSync`.
 - **`src/components/`** — Shared UI: `NavBar`, `EmptyState`, `FormInput`, `ModuleCard`, `ModuleSelector` (bottom-sheet picker), `AIOptimizeButton`, `ResumeRenderer` (preview with template config), `TabBar` (bottom tab navigation with 4 tabs), and `ModuleEditor/` (10 editor components, one per ModuleType).
 - **`src/pages/`** — 8 pages: `index` (welcome + entry), `free` (template gallery + TabBar), `share` (social sharing + TabBar), `mine` (resume list + TabBar), `templates` (original template select), `editor` (core module editor), `preview` (render + PDF export), `photo` (ID photo tool).
-- **`docs/产品技术方案.md`** — Full product & technical spec in Chinese.
 
 ### Local Services (`src/services/local/`)
 

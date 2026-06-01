@@ -2,14 +2,14 @@
 
 ## 产品概述
 
-该项目是一款面向求职者的在线简历制作与导出工具，基于 Taro 3.6.23 + React + TypeScript 开发，支持微信小程序。用户可以选择模板、编辑简历模块、上传证件照、预览效果并生成 PDF。
+该项目是一款面向求职者的在线简历制作工具，基于 Taro 3.6.23 + React + TypeScript 开发，支持微信小程序。用户可以选择模板、编辑简历模块、上传证件照、预览效果。
 
 ## 产品目标
 
 - 提供可视化简历编辑体验，支持模块化添加、排序、隐藏和自定义标题。
-- 支持多套简历模板，模板由本地与云端目标模板集合混合提供。
-- 支持本地草稿自动保存、云端简历持久化和 PDF 导出。
-- 支持证件照上传与处理，以及后端的照片尺寸和背景优化服务。
+- 支持多套简历模板，由本地模板数据提供。
+- 支持本地草稿自动保存和简历本地持久化。
+- 支持证件照上传与本地 Canvas 处理。
 
 ## 用户场景
 
@@ -17,7 +17,7 @@
 2. 选择模板后进入编辑页，填写基础信息、工作意向、教育经历等模块。
 3. 添加或删除模块，调整模块顺序，实时预览简历效果。
 4. 上传证件照或使用证件照工具处理照片。
-5. 预览完成后导出 PDF 或保存到云端。
+5. 预览完成后保存到本地。
 6. 在“我的”页面查看、删除已保存的简历记录。
 
 ## 支持平台
@@ -45,11 +45,11 @@
 
 - 列出用户保存的简历记录。
 - 支持查看、打开、删除简历。
-- 依赖云端 `resumeCRUD` 列表接口。
+- 依赖本地 `listResumes` 接口。
 
 ### 5. 模板页 `src/pages/templates/index.tsx`
 
-- 加载模板列表：优先从云端 `listTemplates()` 获取云模板，再合并本地模板数据。
+- 加载模板列表：从本地 `listTemplates()` 获取模板数据。
 - 用户点击模板后跳转到 `editor` 页面，携带 `templateId`。
 - 使用 `TemplateThumbnail` 渲染模板卡片。
 
@@ -63,9 +63,9 @@
 - 支持从本地草稿加载（`getLocalDraft`）。
 - 自动保存草稿：`resume` 变更后 2s debounce 调用 `saveLocalDraft`。
 - 加载模板配置：`resume.templateId` 改变时调用 `getTemplateById`。
-- 保存操作：调用云函数 `saveResume` 并清理本地草稿。
+- 保存操作：调用本地 `saveResume` 并清理本地草稿。
 - 预览跳转：保存草稿后跳转 `preview` 页面。
-- 证件照上传：支持选择图片、类型校验、大小校验、压缩、云存储上传并写入 `basicInfo.photoUrl`。
+- 证件照上传：支持选择图片、类型校验、大小校验、压缩、本地处理后写入 `basicInfo.photoUrl`。
 - 模块管理：添加、删除、移动、隐藏模块，更新字段和值。
 
 #### 编辑模块类型
@@ -89,12 +89,11 @@
 ### 7. 预览页 `src/pages/preview/index.tsx`
 
 - 读取本地草稿并渲染 `ResumeRenderer`。
-- 预览页包含固定底部按钮，提升导出操作可见性。
 
 ### 8. 证件照页 `src/pages/photo/index.tsx`
 
 - 提供证件照拍摄与处理入口（当前代码已包含独立页面）。
-- 后端可调用 `processPhoto` 云函数实现 AI 背景去除与尺寸标准化。
+- 使用本地 Canvas 处理照片尺寸调整与背景色填充。
 
 ## 核心组件
 
@@ -155,12 +154,12 @@
 
 - 定义在 `src/data/templates.ts`
 - 包含 10 个经典模板，带有 `config`、`thumbnail`、`sortOrder`、`isActive`
-- 本地模板作为离线/云端模板丢失时的备用数据源
+- 本地模板作为唯一模板数据源，支持离线使用
 
-### 云端模板
+### 模板数据
 
-- `resumeCRUD` 云函数支持 `listTemplates` 与 `getTemplate`。
-- `src/services/cloud.ts` 在获取云模板后，会通过 `hydrateTemplate` 合并本地模板字段，保证本地配置补全。
+- 模板数据来自 `src/data/templates.ts`，包含 10 个经典模板。
+- `src/services/cloud.ts` 通过 `getLocalTemplateById` 获取模板并合并配置。
 
 ## 服务层
 
@@ -182,29 +181,29 @@
 ### 简历编辑流程
 
 1. 用户选择模板进入 `editor`。
-2. 页面初始化：若存在 `id` 参数则从云端加载简历；否则加载本地草稿。
+2. 页面初始化：若存在 `id` 参数则从本地存储加载简历；否则加载本地草稿。
 3. 用户编辑基础信息、模块内容、上传照片。
 4. 编辑过程中自动保存草稿到本地。
-5. 用户点击保存时，将当前简历提交给云函数保存。
+5. 用户点击保存时，将当前简历写入本地存储。
 6. 用户点击预览跳转到 `preview` 页面。
 
 ### 预览与导出流程
 
 1. `preview` 页面从本地草稿读取当前简历。
 2. 渲染 `ResumeRenderer`。
-3. 点击“生成 PDF”
+3. 点击“生成 PDF”（当前为本地模式，暂不支持；可接入服务端导出。）
 
 ### 模板选择流程
 
 1. 用户进入模板页面。
-2. 页面加载云端模板并合并本地模板。
+2. 页面加载本地模板列表。
 3. 用户选择模板后跳转到编辑页并携带 `templateId`。
 
 ### 证件照处理流程
 
 1. 用户进入证件照页面或点击编辑页中的上传区域。
 2. 选择图片并进行类型与大小校验。
-3. 触发压缩或云端处理流水，最终获得 `photoUrl`。
+3. 触发本地 Canvas 处理（压缩、尺寸调整、背景色填充），最终获得 `photoUrl`。
 4. `ResumeRenderer` 使用 `photoUrl` 展示照片。
 
 ## 非功能性需求
@@ -213,7 +212,7 @@
 - `Tailwind v4` CSS-first 配置，使用 `src/tailwind.css` + `postcss.config.js`。
 - 使用 `weapp-tailwindcss` 处理 `:` 变体与 rpx 转换。
 - 支持离线草稿保存，减少网络异常对编辑体验的影响。
-- 云端接口需保护用户权限，仅允许拥有者访问与修改简历。
+- 本地存储模式下，数据仅保存在当前设备，无多用户隔离需求。
 
 ## 约束与假设
 
@@ -227,6 +226,6 @@
 | 模板选择     | 模板列表与模板进入                     | `src/pages/templates/index.tsx`, `src/components/TemplateThumbnail/index.tsx`, `src/data/templates.ts`   |
 | 简历编辑     | 简历状态、模块管理、草稿保存、照片上传 | `src/pages/editor/index.tsx`, `src/components/ModuleSelector/index.tsx`, `src/components/ModuleEditor/*` |
 | 简历渲染     | 生成可预览简历页面                     | `src/components/ResumeRenderer/index.tsx`                                                                |
-| 预览与导出   | PDF 生成、下载、预览                   | `src/pages/preview/index.tsx`, `src/utils/pdf.ts`                                                        |
+| 预览         | 简历预览渲染                             | `src/pages/preview/index.tsx`                                                                            |
 | 本地持久化   | 草稿保存与加载                         | `src/utils/storage.ts`                                                                                   |
 | 数据归一化   | 简历结构标准化                         | `src/utils/resume.ts`                                                                                    |

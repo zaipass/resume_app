@@ -15,5 +15,4 @@ export default defineAppConfig({
     navigationBarTitleText: '个人简历',
     navigationBarTextStyle: 'black'
   },
-  cloud: true
 })
