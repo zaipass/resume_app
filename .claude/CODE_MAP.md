@@ -1,0 +1,19 @@
+# CODE_MAP.md
+
+dist/ 存放编译后的代码,禁止直接修改该文件夹
+src/ 存放源代码
+components/ 存放组件
+pages/ 存放页面
+index.ts 存放小程序首页
+free.ts 存放小程序免费页面
+editor.ts 存放小程序编辑页面
+utils/ 存放工具类
+types/ 存放类型定义
+services/ 存放服务类
+data/ 存放数据
+app.ts 存放小程序入口文件
+app.scss 存放小程序样式
+app.json 存放小程序配置文件
+project.config.json 存放小程序开发环境配置文件
+cloud.ts 存放云函数调用
+cloud.json 存放云函数配置文件

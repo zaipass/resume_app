@@ -1,40 +1,6 @@
 {
   "permissions": {
-    "allow": [
-      "Bash(npm install *)",
-      "Bash(npm run *)",
-      "Bash(export TMPDIR=/tmp)",
-      "Bash(grep -rn 'className=\"[^\"]*:[^\"]*\"' /Users/cxx/joo_projects_home/resume_app/src/ --include='*.tsx' --include='*.ts')",
-      "Bash(grep -rn \"className='[^']*:[^']*'\" /Users/cxx/joo_projects_home/resume_app/src/ --include='*.tsx' --include='*.ts')",
-      "Bash(grep -rn \"from '\\\\.\\\\.\" /Users/cxx/joo_projects_home/resume_app/src/pages/editor/index.tsx /Users/cxx/joo_projects_home/resume_app/src/components/ModuleSelector/index.tsx)",
-      "Bash(grep -rn \"from '\\\\.\" /Users/cxx/joo_projects_home/resume_app/src/ --include='*.tsx' --include='*.ts')",
-      "Bash(grep -rn 'mt-100\\\\|mb-100\\\\|pt-100\\\\|pb-100\\\\|py-100\\\\|px-100\\\\|p-100\\\\|m-100\\\\|mt-\\\\[' /Users/cxx/joo_projects_home/resume_app/src/ --include='*.tsx' --include='*.ts')",
-      "mcp__context7__resolve-library-id",
-      "Bash(npx tsc *)",
-      "mcp__context7__query-docs",
-      "WebSearch",
-      "WebFetch(domain:www.npmjs.com)"
-    ]
-  },
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/log-session.sh"
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "printf '\\a'"
-          }
-        ]
-      }
-    ]
+    "allow": ["Bash(npm install *)", "Bash(npm run *)"]
   },
   "statusLine": {
     "type": "command",

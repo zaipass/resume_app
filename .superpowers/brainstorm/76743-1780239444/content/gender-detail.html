@@ -1,0 +1,74 @@
+<h2>方案 B 细化设计 — emoji 芯片切换</h2>
+<p class="subtitle">替换当前 radio 圆圈，用带图标的芯片按钮切换性别</p>
+
+<div class="split">
+  <div class="mockup" style="max-width: 375px;">
+    <div class="mockup-header">选中「男」</div>
+    <div class="mockup-body" style="padding: 0; background: #fff; font-family: -apple-system, sans-serif;">
+      <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #f3f4f6;">
+        <span style="flex:1;font-size:14px;color:#6b7280;">性别 *</span>
+        <div style="display:flex;gap:12px;">
+          <div style="display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:16px;background:#fff5f5;border:2px solid #FF6B6B;">
+            <span style="font-size:18px;">👨</span>
+            <span style="font-size:14px;font-weight:500;color:#FF6B6B;">男</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:16px;background:#fff;border:2px solid #e5e7eb;">
+            <span style="font-size:18px;opacity:0.4;">👩</span>
+            <span style="font-size:14px;color:#9ca3af;">女</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup" style="max-width: 375px;">
+    <div class="mockup-header">选中「女」</div>
+    <div class="mockup-body" style="padding: 0; background: #fff; font-family: -apple-system, sans-serif;">
+      <div style="display:flex;align-items:center;padding:12px 16px;border-bottom:1px solid #f3f4f6;">
+        <span style="flex:1;font-size:14px;color:#6b7280;">性别 *</span>
+        <div style="display:flex;gap:12px;">
+          <div style="display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:16px;background:#fff;border:2px solid #e5e7eb;">
+            <span style="font-size:18px;opacity:0.4;">👨</span>
+            <span style="font-size:14px;color:#9ca3af;">男</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:16px;background:#fff5f5;border:2px solid #FF6B6B;">
+            <span style="font-size:18px;">👩</span>
+            <span style="font-size:14px;font-weight:500;color:#FF6B6B;">女</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>设计规格</h3>
+  <table style="width:100%;font-size:14px;border-collapse:collapse;">
+    <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px 0;color:#6b7280;">选中态</td><td style="padding:8px 0;">浅珊瑚底色 + 珊瑚边框 + 深色文字 + 彩色 emoji</td></tr>
+    <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px 0;color:#6b7280;">未选中</td><td style="padding:8px 0;">白底 + 灰色边框 + 灰色文字 + 半透明 emoji</td></tr>
+    <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px 0;color:#6b7280;">圆角</td><td style="padding:8px 0;">rounded-2xl (16px)</td></tr>
+    <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px 0;color:#6b7280;">内边距</td><td style="padding:8px 0;">8px 18px，触控区域约 52×32px</td></tr>
+    <tr style="border-bottom:1px solid #e5e7eb;"><td style="padding:8px 0;color:#6b7280;">间距</td><td style="padding:8px 0;">两芯片间 12px gap</td></tr>
+  </table>
+</div>
+
+<div class="section">
+  <h3>和现有设计的契合度</h3>
+  <div class="pros-cons">
+    <div class="pros">
+      <h4>契合点</h4>
+      <ul>
+        <li>ModuleSelector 已有 emoji + 色块的使用先例</li>
+        <li>珊瑚色（#FF6B6B）是项目主色，芯片选中态复用此色</li>
+        <li>芯片形式比 radio 更符合小程序触控习惯</li>
+      </ul>
+    </div>
+    <div class="cons">
+      <h4>注意事项</h4>
+      <ul>
+        <li>👨👩 emoji 在不同系统（iOS/Android）渲染效果不同</li>
+        <li>emoji 在小程序中可能显示为系统默认样式，无法用 CSS 控制</li>
+        <li>芯片比 radio 占用更多水平空间</li>
+      </ul>
+    </div>
+  </div>
+</div>
