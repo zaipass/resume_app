@@ -60,7 +60,7 @@
 #### 主要职责
 
 - `resume` 数据状态：包括 `title`、`templateId`、`basicInfo`、`modules`、`status` 等。
-- 支持从云端简历 ID 加载（`getResume`），也支持从本地草稿加载（`getLocalDraft`）。
+- 支持从本地草稿加载（`getLocalDraft`）。
 - 自动保存草稿：`resume` 变更后 2s debounce 调用 `saveLocalDraft`。
 - 加载模板配置：`resume.templateId` 改变时调用 `getTemplateById`。
 - 保存操作：调用云函数 `saveResume` 并清理本地草稿。
@@ -89,7 +89,6 @@
 ### 7. 预览页 `src/pages/preview/index.tsx`
 
 - 读取本地草稿并渲染 `ResumeRenderer`。
-- 提供一键生成 PDF：用云端 `generatePDF` 并下载文档。
 - 预览页包含固定底部按钮，提升导出操作可见性。
 
 ### 8. 证件照页 `src/pages/photo/index.tsx`
@@ -165,16 +164,6 @@
 
 ## 服务层
 
-### `src/services/cloud.ts`
-
-封装了云函数调用：
-
-- `saveResume` / `getResume` / `listResumes` / `deleteResume`
-- `aiOptimize`
-- `generatePDF`
-- `processPhoto`
-- `listTemplates` / `getTemplateById`
-
 ### `src/utils/storage.ts`
 
 本地草稿持久化：使用 `Taro.setStorageSync` 存储 JSON 字符串，支持读取与清理。
@@ -187,31 +176,6 @@
 - 强制 `visible` 默认为 `true`
 - 为 `Custom` 模块规范化 `entries` 字段
 - 为单对象模块与数组模块提供默认字段形态
-
-## 云端实现
-
-### `cloud/resumeCRUD/index.js`
-
-- `save`: 新建或更新简历，保存 `_openid`、`createdAt`、`updatedAt`
-- `get`: 获取单条简历，校验所有者
-- `list`: 按更新时间倒序获取当前用户的简历列表
-- `delete`: 删除当前用户简历
-- `listTemplates`: 获取激活模板列表
-- `getTemplate`: 获取指定模板 ID
-
-### `cloud/generatePDF/index.js`
-
-- 读取 `resumes` 和 `templates` 数据
-- 使用 `pdfmake` 生成 PDF 文档
-- 上传 PDF 到云存储，并更新 `resume.status='generated'` 与 `pdfFileId`
-- 该云函数是小程序端 PDF 导出的后备方案
-
-### `cloud/processPhoto/index.js`
-
-- 下载原始图像
-- 可选调用 AI 背景去除接口
-- 使用 `sharp` 调整尺寸、填充背景、导出 JPEG
-- 上传处理后结果并返回 `fileID`
 
 ## 关键交互流程
 
@@ -228,8 +192,7 @@
 
 1. `preview` 页面从本地草稿读取当前简历。
 2. 渲染 `ResumeRenderer`。
-3. 点击“生成 PDF”：
-   - 小程序环境：调用云函数 `generatePDF` 获取 fileID，再下载文档并打开
+3. 点击“生成 PDF”
 
 ### 模板选择流程
 
@@ -254,9 +217,6 @@
 
 ## 约束与假设
 
-- 目前小程序端 `generatePDF` 依赖云端服务。
-- `processPhoto` 云函数包含可选背景去除 API，需配置 `PHOTO_API_KEY` 和 `PHOTO_API_URL`。
-- 模板渲染依赖 `TemplateConfig` 的视觉风格字段，当前实现支持 `layout`、`visualStyle`、`photoShape` 等配置。
 - 编译构建采用 `Taro` + `Tailwind v4`，不再依赖 `taro-plugin-tailwind`。
 
 ## 代码模块映射
@@ -270,13 +230,3 @@
 | 预览与导出   | PDF 生成、下载、预览                   | `src/pages/preview/index.tsx`, `src/utils/pdf.ts`                                                        |
 | 本地持久化   | 草稿保存与加载                         | `src/utils/storage.ts`                                                                                   |
 | 数据归一化   | 简历结构标准化                         | `src/utils/resume.ts`                                                                                    |
-| 云端 CRUD    | 简历保存、查询、模板查询               | `cloud/resumeCRUD/index.js`, `src/services/cloud.ts`                                                     |
-| 云端 PDF     | PDF 生成与存储                         | `cloud/generatePDF/index.js`                                                                             |
-| 云端图片处理 | 证件照处理、背景去除、尺寸标准化       | `cloud/processPhoto/index.js`                                                                            |
-
-## 后续改进方向
-
-- 将 `aiOptimize` 功能补齐到 UI，以支持文本智能润色。
-- 在编辑页集成 `processPhoto` 云端照片处理入口。
-- 增加“我的简历”保存状态与历史版本管理。
-- 支持更多模板视觉风格与导出配置。
