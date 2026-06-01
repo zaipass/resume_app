@@ -20,7 +20,7 @@ class CleanupProjectConfigPlugin implements WebpackPluginInstance {
 }
 
 // https://taro-docs.jd.com/docs/next/config#defineconfig-辅助函数
-export default defineConfig(async (merge, { command, mode }) => {
+export default defineConfig(async (merge) => {
   const baseConfig: UserConfigExport = {
     projectName: "resume_app",
     date: "2026-5-29",
