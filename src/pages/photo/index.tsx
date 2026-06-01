@@ -1,7 +1,8 @@
-import { View, Text, Image, Button } from '@tarojs/components'
+import { View, Text, Image } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState } from 'react'
 import { processPhoto } from '../../services/cloud'
+import { resolveFileSrc, saveLocalFile } from '../../utils/fileStorage'
 import NavBar from '../../components/NavBar'
 
 type Size = 'one-inch' | 'two-inch'
@@ -28,17 +29,14 @@ export default function PhotoPage() {
 
   const uploadAndSet = async (tempPath: string) => {
     try {
-      Taro.showLoading({ title: '上传中...' })
-      const uploadRes = await Taro.cloud.uploadFile({
-        cloudPath: `photos/${Date.now()}-${Math.random().toString(36).slice(2)}.jpg`,
-        filePath: tempPath
-      })
-      setSourceFileID(uploadRes.fileID)
-      setSourceTempPath(tempPath)
+      Taro.showLoading({ title: '保存中...' })
+      const saved = await saveLocalFile(tempPath, 'photo', { name: 'source-photo', ext: 'jpg' })
+      setSourceFileID(saved.id)
+      setSourceTempPath(saved.localPath)
       Taro.hideLoading()
     } catch (e) {
       Taro.hideLoading()
-      Taro.showToast({ title: '上传失败', icon: 'none' })
+      Taro.showToast({ title: '保存失败', icon: 'none' })
     }
   }
 
@@ -83,8 +81,7 @@ export default function PhotoPage() {
   const handleSave = async () => {
     if (!resultFileID) return
     try {
-      const res = await Taro.cloud.downloadFile({ fileID: resultFileID })
-      await Taro.saveImageToPhotosAlbum({ filePath: res.tempFilePath })
+      await Taro.saveImageToPhotosAlbum({ filePath: resolveFileSrc(resultFileID) })
       Taro.showToast({ title: '已保存到相册', icon: 'success' })
     } catch (e) {
       Taro.showToast({ title: '保存失败', icon: 'none' })
@@ -163,7 +160,7 @@ export default function PhotoPage() {
         {/* Result */}
         {resultFileID && (
           <View>
-            <Image src={resultFileID} className='w-full h-64 rounded-lg' mode='aspectFit' />
+            <Image src={resolveFileSrc(resultFileID)} className='w-full h-64 rounded-lg' mode='aspectFit' />
             <View className='flex gap-3 mt-3'>
               <View className='flex-1 text-white text-center rounded-full py-3 font-medium bg-green-500'
                 style='box-shadow: 0 4px 12px rgba(76,175,80,0.3)'

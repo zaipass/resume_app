@@ -2,6 +2,7 @@ import { View, Text, Image } from '@tarojs/components'
 import type { CustomModuleFields, Resume, ResumeModule } from '../../types/resume'
 import { ModuleType } from '../../types/resume'
 import type { TemplateConfig } from '../../types/template'
+import { resolveFileSrc } from '../../utils/fileStorage'
 
 interface Props {
   resume: Resume
@@ -367,7 +368,7 @@ export default function ResumeRenderer({ resume, templateConfig }: Props) {
       return <View className={photoClassName} style={{ width: size, height: size, backgroundColor: secondaryColor }} />
     }
 
-    return <Image src={basicInfo.photoUrl} className={photoClassName} style={{ width: size, height: size }} mode='aspectFill' />
+    return <Image src={resolveFileSrc(basicInfo.photoUrl)} className={photoClassName} style={{ width: size, height: size }} mode='aspectFill' />
   }
 
   if (visualStyle === 'left-sidebar') {

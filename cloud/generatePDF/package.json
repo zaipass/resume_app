@@ -1,9 +1,0 @@
-{
-  "name": "generatePDF",
-  "version": "1.0.0",
-  "main": "index.js",
-  "dependencies": {
-    "wx-server-sdk": "latest",
-    "pdfmake": "^0.2.10"
-  }
-}

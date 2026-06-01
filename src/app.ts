@@ -4,14 +4,7 @@ import "./app.scss";
 
 class App extends Component<PropsWithChildren> {
   componentDidMount() {
-    if (process.env.TARO_ENV === "weapp") {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
-      const Taro = require("@tarojs/taro");
-      Taro.cloud.init({
-        env: "your-env-id",
-        traceUser: true,
-      });
-    }
+    // 本地模式：简历与图片文件均存储在用户本地，无需云开发初始化
   }
 
   render() {

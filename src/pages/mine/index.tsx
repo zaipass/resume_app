@@ -2,6 +2,7 @@ import { View, Text } from '@tarojs/components'
 import Taro from '@tarojs/taro'
 import { useState, useEffect } from 'react'
 import { listResumes, deleteResume } from '../../services/cloud'
+import { resolveFileSrc } from '../../utils/fileStorage'
 import NavBar from '../../components/NavBar'
 import EmptyState from '../../components/EmptyState'
 import TabBar from '../../components/TabBar'
@@ -68,12 +69,14 @@ export default function MinePage() {
               </Text>
               <View className='flex gap-4'>
                 <Text className='text-gray-500 text-sm font-medium' onClick={() => handleEdit(r._id!)}>编辑</Text>
-                {r.pdfFileID && (
+                {r.pdfFileId && (
                   <Text className='text-gray-500 text-sm font-medium'
                     onClick={async () => {
                       try {
-                        const res = await Taro.cloud.downloadFile({ fileID: r.pdfFileID! })
-                        Taro.openDocument({ filePath: res.tempFilePath, fileType: 'pdf' })
+                        Taro.openDocument({
+                          filePath: resolveFileSrc(r.pdfFileId!),
+                          fileType: 'pdf',
+                        })
                       } catch (e) {
                         Taro.showToast({ title: '打开失败', icon: 'none' })
                       }

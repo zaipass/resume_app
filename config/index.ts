@@ -82,31 +82,6 @@ export default defineConfig(async (merge, { command, mode }) => {
             },
           },
         });
-        // 在小程序构建中，将 pdfmake 及其子包标记为 external
-        // 这样它们就不会被 Webpack 打包，而是在运行时被跳过
-        chain.externals((context, request, callback) => {
-          if (request && request.startsWith("pdfmake")) {
-            return callback(null, `commonjs2 ${request}`);
-          }
-          callback();
-        });
-      },
-    },
-    h5: {
-      publicPath: "/",
-      staticDirectory: "static",
-      postcss: {
-        autoprefixer: {
-          enable: true,
-          config: {},
-        },
-        cssModules: {
-          enable: false,
-          config: {
-            namingPattern: "module",
-            generateScopedName: "[name]__[local]___[hash:base64:5]",
-          },
-        },
       },
     },
   };

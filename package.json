@@ -16,10 +16,6 @@
     "build:weapp": "taro build --type weapp",
     "predev:weapp": "npm run prescript",
     "dev:weapp": "taro build --type weapp --watch",
-    "prebuild:h5": "npm run prescript",
-    "build:h5": "taro build --type h5",
-    "predev:h5": "npm run prescript",
-    "dev:h5": "taro build --type h5 --watch",
     "postinstall": "weapp-tw patch"
   },
   "dependencies": {
@@ -27,15 +23,12 @@
     "@tarojs/components": "^3.6.23",
     "@tarojs/helper": "^3.6.23",
     "@tarojs/plugin-framework-react": "^3.6.23",
-    "@tarojs/plugin-platform-h5": "^3.6.23",
     "@tarojs/plugin-platform-weapp": "^3.6.23",
     "@tarojs/react": "^3.6.23",
     "@tarojs/runtime": "^3.6.23",
     "@tarojs/shared": "^3.6.23",
     "@tarojs/taro": "^3.6.23",
-    "pdfmake": "^0.3.9",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react": "^18.0.0"
   },
   "devDependencies": {
     "@babel/core": "^7.8.0",

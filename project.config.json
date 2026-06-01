@@ -1,6 +1,5 @@
 {
   "miniprogramRoot": "dist/",
-  "cloudfunctionRoot": "cloud/",
   "setting": {
     "urlCheck": true,
     "es6": true,
@@ -26,7 +25,7 @@
       "outputPath": ""
     }
   },
-  "appid": "wx3ee86ee4261fe24d",
+  "appid": "wx2d7b841b5646756a",
   "projectname": "resume_app",
   "compileType": "miniprogram",
   "simulatorPluginLibVersion": {},
@@ -34,5 +33,6 @@
     "ignore": [],
     "include": []
   },
-  "editorSetting": {}
+  "editorSetting": {},
+  "libVersion": "3.16.0"
 }

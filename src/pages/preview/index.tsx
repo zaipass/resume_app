@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { getLocalDraft } from "../../utils/storage";
 import { normalizeResume } from "../../utils/resume";
 import { generatePDF, getTemplateById } from "../../services/cloud";
-import { generatePDFFrontend, downloadPDF } from "../../utils/pdf";
 import NavBar from "../../components/NavBar";
 import ResumeRenderer from "../../components/ResumeRenderer";
 import type { Resume } from "../../types/resume";
@@ -42,32 +41,19 @@ export default function PreviewPage() {
       Taro.showToast({ title: "请先编辑简历", icon: "none" });
       return;
     }
+    if (!resume._id) {
+      Taro.showToast({ title: "请先保存简历", icon: "none" });
+      return;
+    }
 
     setGenerating(true);
     try {
-      // 尝试前端生成 PDF（H5 环境）
-      const result = await generatePDFFrontend(resume, templateConfig);
+      const res = await generatePDF({ resumeId: resume._id });
       setGenerating(false);
-
-      if (result) {
-        // H5 环境：直接下载
-        downloadPDF(result.blob, `${resume.title || "resume"}.pdf`);
+      if (res.code === 0 && res.data) {
         Taro.showToast({ title: "生成成功！", icon: "success" });
-      } else if (resume._id) {
-        // 小程序环境：降级到云函数
-        const res = await generatePDF({ resumeId: resume._id });
-        if (res.code === 0 && res.data) {
-          const fileInfo = await Taro.cloud.downloadFile({
-            fileID: res.data.fileID,
-          });
-          Taro.openDocument({
-            filePath: fileInfo.tempFilePath,
-            fileType: "pdf",
-          });
-          Taro.showToast({ title: "生成成功！", icon: "success" });
-        } else {
-          Taro.showToast({ title: res.message || "生成失败", icon: "none" });
-        }
+      } else {
+        Taro.showToast({ title: res.message || "生成失败", icon: "none" });
       }
     } catch (e) {
       setGenerating(false);
