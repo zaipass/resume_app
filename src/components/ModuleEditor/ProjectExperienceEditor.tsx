@@ -1,4 +1,4 @@
-import { View, Text, Input, Textarea } from '@tarojs/components'
+import { View, Text, Input, Textarea, Picker } from '@tarojs/components'
 import AIOptimizeButton from '../AIOptimizeButton'
 
 interface ProjectItem {
@@ -31,8 +31,20 @@ export default function ProjectExperienceEditor({ value, onChange }: Props) {
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='项目名称' value={item.name} onInput={e => update(idx, 'name', e.detail.value)} />
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='担任角色' value={item.role} onInput={e => update(idx, 'role', e.detail.value)} />
           <View className='flex gap-3 mb-2'>
-            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='开始日期' value={item.startDate} onInput={e => update(idx, 'startDate', e.detail.value)} />
-            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='结束日期' value={item.endDate} onInput={e => update(idx, 'endDate', e.detail.value)} />
+            <Picker mode='date' fields='month' value={item.startDate || ''} onChange={e => update(idx, 'startDate', e.detail.value)}>
+              <View className='flex-1 border-b border-gray-100 py-3 text-sm'>
+                <Text className={item.startDate ? '' : 'text-gray-400'}>
+                  {item.startDate || '开始日期'}
+                </Text>
+              </View>
+            </Picker>
+            <Picker mode='date' fields='month' value={item.endDate || ''} onChange={e => update(idx, 'endDate', e.detail.value)}>
+              <View className='flex-1 border-b border-gray-100 py-3 text-sm'>
+                <Text className={item.endDate ? '' : 'text-gray-400'}>
+                  {item.endDate || '结束日期'}
+                </Text>
+              </View>
+            </Picker>
           </View>
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='技术栈（如：React, Node.js）' value={item.techStack} onInput={e => update(idx, 'techStack', e.detail.value)} />
           <View className='flex items-center justify-between mb-1'>
