@@ -1,4 +1,4 @@
-import { View, Text, Input } from '@tarojs/components'
+import { View, Text, Input, Picker } from '@tarojs/components'
 
 interface EducationItem {
   school: string; major: string; degree: string
@@ -32,8 +32,20 @@ export default function EducationEditor({ value, onChange }: Props) {
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='学历（如：本科）' value={item.degree} onInput={e => update(idx, 'degree', e.detail.value)} />
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='专业' value={item.major} onInput={e => update(idx, 'major', e.detail.value)} />
           <View className='flex gap-3'>
-            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='开始日期' value={item.startDate} onInput={e => update(idx, 'startDate', e.detail.value)} />
-            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='结束日期' value={item.endDate} onInput={e => update(idx, 'endDate', e.detail.value)} />
+            <Picker mode='date' fields='month' value={item.startDate || ''} onChange={e => update(idx, 'startDate', e.detail.value)}>
+              <View className='flex-1 border-b border-gray-100 py-3 text-sm'>
+                <Text className={item.startDate ? '' : 'text-gray-400'}>
+                  {item.startDate || '开始日期'}
+                </Text>
+              </View>
+            </Picker>
+            <Picker mode='date' fields='month' value={item.endDate || ''} onChange={e => update(idx, 'endDate', e.detail.value)}>
+              <View className='flex-1 border-b border-gray-100 py-3 text-sm'>
+                <Text className={item.endDate ? '' : 'text-gray-400'}>
+                  {item.endDate || '结束日期'}
+                </Text>
+              </View>
+            </Picker>
           </View>
           <Input className='border-b border-gray-100 py-3 text-sm mt-2' placeholder='GPA（选填）' value={item.gpa || ''} onInput={e => update(idx, 'gpa', e.detail.value)} />
         </View>

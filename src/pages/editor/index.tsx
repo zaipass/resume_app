@@ -274,7 +274,7 @@ export default function EditorPage() {
         className="fixed top-0 left-0 right-0 z-10 bg-white"
         style={{ paddingTop: `${statusBarPad}px` }}
       >
-        <NavBar title="编辑简历" rightText="预览" onRightClick={handlePreview} />
+        <NavBar title="编辑简历" rightText="预览" onRightClick={handlePreview} noStatusBarPad />
 
         <View className="px-3 pb-2">
           <View className="flex bg-gray-100 rounded-xl p-1">

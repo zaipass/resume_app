@@ -1,4 +1,4 @@
-import { View, Text, Input } from '@tarojs/components'
+import { View, Text, Input, Picker } from '@tarojs/components'
 
 interface AwardItem {
   name: string; date: string; issuer: string
@@ -28,7 +28,13 @@ export default function AwardsEditor({ value, onChange }: Props) {
             <Text className='text-xs text-red-400 font-medium' onClick={() => remove(idx)}>删除</Text>
           </View>
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='奖项/证书名称' value={item.name} onInput={e => update(idx, 'name', e.detail.value)} />
-          <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='获得时间' value={item.date} onInput={e => update(idx, 'date', e.detail.value)} />
+          <Picker mode='date' fields='month' value={item.date || ''} onChange={e => update(idx, 'date', e.detail.value)}>
+            <View className='border-b border-gray-100 py-3 text-sm mb-2'>
+              <Text className={item.date ? '' : 'text-gray-400'}>
+                {item.date || '获得时间'}
+              </Text>
+            </View>
+          </Picker>
           <Input className='border-b border-gray-100 py-3 text-sm' placeholder='颁发机构' value={item.issuer} onInput={e => update(idx, 'issuer', e.detail.value)} />
         </View>
       ))}

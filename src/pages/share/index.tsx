@@ -4,6 +4,9 @@ import { useEffect } from 'react'
 import TabBar from '../../components/TabBar'
 
 export default function SharePage() {
+  const { statusBarHeight } = Taro.getSystemInfoSync()
+  const topPad = Math.max(statusBarHeight || 20, 20)
+
   useEffect(() => {
     Taro.showShareMenu({
       withShareTicket: true,
@@ -19,7 +22,7 @@ export default function SharePage() {
   }
 
   return (
-    <View className='min-h-screen pb-20'>
+    <View className='min-h-screen pb-20' style={{ paddingTop: `${topPad}px` }}>
       {/* Header */}
       <View className='px-4 pt-4 pb-2'>
         <Text className='text-xl font-bold text-gray-800'>分享给好友</Text>

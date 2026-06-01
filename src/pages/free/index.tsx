@@ -7,6 +7,8 @@ import TemplateThumbnail from '../../components/TemplateThumbnail'
 import type { ResumeTemplate } from '../../types/template'
 
 export default function FreePage() {
+  const { statusBarHeight } = Taro.getSystemInfoSync()
+  const topPad = Math.max(statusBarHeight || 20, 20)
   const [templates, setTemplates] = useState<ResumeTemplate[]>([])
 
   useEffect(() => {
@@ -29,7 +31,7 @@ export default function FreePage() {
   }
 
   return (
-    <View className='min-h-screen pb-20'>
+    <View className='min-h-screen pb-20' style={{ paddingTop: `${topPad}px` }}>
       {/* Header */}
       <View className='px-4 pt-4 pb-2'>
         <Text className='text-xl font-bold text-gray-800'>免费模板</Text>

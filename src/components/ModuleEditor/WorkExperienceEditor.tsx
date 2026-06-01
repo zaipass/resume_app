@@ -1,4 +1,4 @@
-import { View, Text, Input, Textarea } from '@tarojs/components'
+import { View, Text, Input, Textarea, Picker } from '@tarojs/components'
 import AIOptimizeButton from '../AIOptimizeButton'
 
 interface WorkItem {
@@ -31,8 +31,20 @@ export default function WorkExperienceEditor({ value, onChange }: Props) {
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='公司名称' value={item.company} onInput={e => update(idx, 'company', e.detail.value)} />
           <Input className='border-b border-gray-100 py-3 text-sm mb-2' placeholder='职位' value={item.position} onInput={e => update(idx, 'position', e.detail.value)} />
           <View className='flex gap-3 mb-2'>
-            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='开始日期' value={item.startDate} onInput={e => update(idx, 'startDate', e.detail.value)} />
-            <Input className='flex-1 border-b border-gray-100 py-3 text-sm' placeholder='结束日期' value={item.endDate} onInput={e => update(idx, 'endDate', e.detail.value)} />
+            <Picker mode='date' fields='month' value={item.startDate || ''} onChange={e => update(idx, 'startDate', e.detail.value)}>
+              <View className='flex-1 border-b border-gray-100 py-3 text-sm'>
+                <Text className={item.startDate ? '' : 'text-gray-400'}>
+                  {item.startDate || '开始日期'}
+                </Text>
+              </View>
+            </Picker>
+            <Picker mode='date' fields='month' value={item.endDate || ''} onChange={e => update(idx, 'endDate', e.detail.value)}>
+              <View className='flex-1 border-b border-gray-100 py-3 text-sm'>
+                <Text className={item.endDate ? '' : 'text-gray-400'}>
+                  {item.endDate || '结束日期'}
+                </Text>
+              </View>
+            </Picker>
           </View>
           <View className='flex items-center justify-between mb-1'>
             <Text className='text-xs text-gray-500'>工作描述</Text>
