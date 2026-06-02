@@ -20,7 +20,7 @@ import {
 
 // 简历 CRUD（本地存储）
 export const saveResume = (resume: any) => saveResumeLocal(resume)
-export const getResume = (id: string) => getResumeLocal(id)
+export const getResume = (id: string) => Promise.resolve(getResumeLocal(id))
 export const listResumes = () => listResumesLocal()
 export const deleteResume = (id: string) => deleteResumeLocal(id)
 

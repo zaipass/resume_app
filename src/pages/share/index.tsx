@@ -11,11 +11,11 @@ export default function SharePage() {
     Taro.showShareMenu({
       withShareTicket: true,
       menus: ['shareAppMessage', 'shareTimeline']
-    })
+    } as any)
   }, [])
 
   const handleShare = () => {
-    Taro.shareAppMessage({
+    (Taro as any).shareAppMessage({
       title: '求职简历在线制作 - AI智能优化，轻松拿offer',
       path: '/pages/index/index',
     })

@@ -9,7 +9,7 @@ interface ModuleCardProps {
   onDelete: () => void
 }
 
-export default function ModuleCard({ module, onEdit, onAI, onDelete }: ModuleCardProps) {
+export default function ModuleCard({ module, onEdit, onDelete }: ModuleCardProps) {
   const meta = MODULE_META[module.type]
   return (
     <View className='mx-3 mb-3 bg-white rounded-2xl shadow-card overflow-hidden'>

@@ -5,7 +5,7 @@ interface FormInputProps {
   required?: boolean
   value: string
   placeholder?: string
-  type?: 'text' | 'number' | 'phone'
+  type?: 'text' | 'number' | 'digit'
   onChange: (value: string) => void
   suffix?: React.ReactNode
 }
